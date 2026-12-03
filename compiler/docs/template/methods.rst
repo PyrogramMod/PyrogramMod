@@ -153,6 +153,19 @@ Bots
 
     {bots}
 
+Gifts
+-----
+
+.. autosummary::
+    :nosignatures:
+
+    {gifts}
+
+.. toctree::
+    :hidden:
+
+    {gifts}
+
 Communities
 -----------
 
@@ -165,6 +178,19 @@ Communities
     :hidden:
 
     {communities}
+
+Monoforum
+---------
+
+.. autosummary::
+    :nosignatures:
+
+    {monoforum}
+
+.. toctree::
+    :hidden:
+
+    {monoforum}
 
 Feed
 ----

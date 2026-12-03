@@ -576,7 +576,6 @@ def pyrogram_api():
             GuardBotQuery
             ForumTopicUpdated
             PeerColor
-            UserPhoto
         """,
         messages_media="""
         Messages & Media
