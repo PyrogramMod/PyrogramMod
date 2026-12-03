@@ -114,6 +114,7 @@ Meta
 
 .. toctree::
     :hidden:
+    :maxdepth: 1
     :caption: API Reference
 
     api/client
