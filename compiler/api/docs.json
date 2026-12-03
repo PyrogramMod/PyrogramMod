@@ -17342,7 +17342,7 @@
         "msg_id": "The message to react to",
         "peer": "The channel",
         "private": "Each post with star reactions has a leaderboard with the top senders, but users can opt out of appearing there if they prefer more privacy. Not populating this field will use the default reaction privacy, stored on the server and synced to clients using updatePaidReactionPrivacy (see here for more info).",
-        "random_id": "Unique client message ID required to prevent message resending. Note: this argument must be composed of a 64-bit integer where the lower 32 bits are random, and the higher 32 bits are equal to the current unixtime, i.e. `uint64_t random_id = (time() << 32)"
+        "random_id": "Unique 64-bit client message ID used to prevent resending. Use the current Unix time in seconds for the upper 32 bits and a random value for the lower 32 bits."
       }
     },
     "messages.SendQuickReplyMessages": {

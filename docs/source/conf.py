@@ -19,9 +19,9 @@
 import os
 import sys
 
-from pyrogram import __version__
-
 sys.path.insert(0, os.path.abspath("../.."))
+
+from pyrogram import __version__
 
 project = "Pyrogram-Mod"
 copyright = f"2017-present, Dan (Original Author), Fork Maintainer: Pyrogram-Mod Developers"

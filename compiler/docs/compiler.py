@@ -22,6 +22,8 @@ import re
 import shutil
 
 from dataclasses import dataclass
+from inspect import cleandoc
+from textwrap import indent
 from typing import Literal, Optional
 
 HOME = "compiler/docs"
@@ -140,13 +142,17 @@ def generate(source_path, base):
                         ".".join(full_path.split("/")[:-1]) + "." + node_info.name
                     )
                     if node_info.type == "class":
-                        directive_type = "autoclass"
-                        directive_suffix = "()"
-                        directive_option = "members"
+                        directive = f".. autoclass:: {full_class_path}()\n    :members:"
                     elif node_info.type == "union":
-                        directive_type = "autodata"
-                        directive_suffix = ""
-                        directive_option = "annotation"
+                        # A single-constructor union is the constructor itself at runtime.
+                        doc = next(
+                            ast.literal_eval(statement.value)
+                            for statement in p.body
+                            if isinstance(statement, ast.Assign)
+                            and isinstance(statement.targets[0], ast.Name)
+                            and statement.targets[0].id == "_doc"
+                        )
+                        directive = f".. py:class:: {full_class_path}\n\n" + indent(cleandoc(doc), "    ")
                     else:
                         raise ValueError(f"Unknown node type: `{node_info.type}`")
 
@@ -154,10 +160,7 @@ def generate(source_path, base):
                         page_template.format(
                             title=full_name,
                             title_markup=title_markup,
-                            directive_type=directive_type,
-                            full_class_path=full_class_path,
-                            directive_suffix=directive_suffix,
-                            directive_option=directive_option,
+                            directive=directive,
                         )
                     )
 

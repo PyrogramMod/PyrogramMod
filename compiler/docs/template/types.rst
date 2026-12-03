@@ -126,3 +126,16 @@ Authorization
     :hidden:
 
     {authorization}
+
+Payments
+--------
+
+.. autosummary::
+    :nosignatures:
+
+    {payments}
+
+.. toctree::
+    :hidden:
+
+    {payments}
