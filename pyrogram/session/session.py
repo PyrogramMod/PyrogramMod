@@ -32,7 +32,7 @@ from pyrogram.connection import Connection
 from pyrogram.crypto import mtproto
 from pyrogram.errors import (
     RPCError, InternalServerError, AuthKeyDuplicated, FloodWait, FloodPremiumWait, ServiceUnavailable,
-    BadMsgNotification,
+    BadMsgNotification, MessageIdsEmpty,
     SecurityCheckMismatch, Unauthorized
 )
 from pyrogram.raw.all import layer
@@ -569,6 +569,8 @@ class Session:
 
                 if request_pacer is None:
                     await asyncio.sleep(amount)
+            except MessageIdsEmpty:
+                raise
             except (OSError, InternalServerError, ServiceUnavailable) as e:
                 retries -= 1
                 if retries == 0:

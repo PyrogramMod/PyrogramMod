@@ -98,11 +98,12 @@ class GetMessages:
         if ids is None:
             raise ValueError("No argument supplied. Either pass message_ids or reply_to_message_ids")
 
-        peer = await self.resolve_peer(chat_id)
-
         is_iterable = not isinstance(ids, int)
-        ids = list(ids) if is_iterable else [ids]
-        ids = [ids_type(id=i) for i in ids]
+        ids = [ids_type(id=i) for i in ids] if is_iterable else [ids_type(id=ids)]
+        if not ids:
+            raise ValueError("At least one message id is required")
+
+        peer = await self.resolve_peer(chat_id)
 
         if replies < 0:
             replies = (1 << 31) - 1
