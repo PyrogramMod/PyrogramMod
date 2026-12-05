@@ -46,6 +46,7 @@ class RichMessages:
         message_thread_id: int = None,
         schedule_date: datetime = None,
         protect_content: bool = None,
+        message_effect_id: int = None,
         reply_markup: Union[
             "types.InlineKeyboardMarkup",
             "types.ReplyKeyboardMarkup",
@@ -58,7 +59,7 @@ class RichMessages:
         A rich message is a document with titles, lists, quotes and other blocks. Telegram turns
         the HTML or Markdown *text* into the blocks.
 
-        .. include:: /_includes/usable-by/users.rst
+        .. include:: /_includes/usable-by/users-bots.rst
 
         Parameters:
             chat_id (``int`` | ``str``):
@@ -91,6 +92,9 @@ class RichMessages:
             protect_content (``bool``, *optional*):
                 Protects the contents of the sent message from forwarding and saving.
 
+            message_effect_id (``int``, *optional*):
+                Unique identifier of the message effect to add to the message.
+
             reply_markup (:obj:`~pyrogram.types.InlineKeyboardMarkup` | :obj:`~pyrogram.types.ReplyKeyboardMarkup` | :obj:`~pyrogram.types.ReplyKeyboardRemove` | :obj:`~pyrogram.types.ForceReply`, *optional*):
                 Additional interface options.
 
@@ -112,6 +116,7 @@ class RichMessages:
                 reply_to=utils.get_reply_head_fm(message_thread_id, reply_to_message_id),
                 schedule_date=utils.datetime_to_timestamp(schedule_date),
                 noforwards=protect_content,
+                effect=message_effect_id,
                 reply_markup=await reply_markup.write(self) if reply_markup else None
             )
         )
@@ -137,7 +142,7 @@ class RichMessages:
     ) -> "types.Message":
         """Edit a rich message.
 
-        .. include:: /_includes/usable-by/users.rst
+        .. include:: /_includes/usable-by/users-bots.rst
 
         Parameters:
             chat_id (``int`` | ``str``):
