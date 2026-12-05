@@ -14,18 +14,18 @@ Install Pyrogram
 
     .. code-block:: text
 
-        $ pip3 install -U https://github.com/pyrogrammod/pyrogrammod/archive/main.zip
+        $ pip3 install -U pyrogrammod
 
 -   or, with :doc:`TgCrypto <../topics/speedups>` as extra requirement (recommended):
 
     .. code-block:: text
 
-        $ pip3 install -U https://github.com/pyrogrammod/pyrogrammod/archive/main.zip tgcrypto
+        $ pip3 install -U pyrogrammod tgcrypto
 
 Bleeding Edge
 -------------
 
-You can install the development version from the git ``master`` branch using this command:
+You can install the development version from the git ``main`` branch using this command:
 
 .. code-block:: text
 

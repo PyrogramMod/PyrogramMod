@@ -6,7 +6,7 @@ The next few steps serve as a quick start to see Pyrogram in action as fast as p
 Get Pyrogram Real Fast
 ----------------------
 
-1. Install Pyrogram with ``pip3 install -U https://github.com/pyrogrammod/pyrogrammod/archive/main.zip``.
+1. Install Pyrogram with ``pip3 install -U pyrogrammod``.
 
 2. Get your own Telegram API key from https://my.telegram.org/apps.
 
