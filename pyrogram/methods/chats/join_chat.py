@@ -52,13 +52,13 @@ class JoinChat:
                 await app.join_chat("https://telegram.me/+PtU-zNsbDNU3ODA8")
 
                 # Join chat via username
-                await app.join_chat("pyrogramodchat")
+                await app.join_chat("PyrogramModCommunity")
 
                 # Join chat via Telegram Public Link
-                await app.join_chat("https://telegram.me/pyrogramodchat")
+                await app.join_chat("https://telegram.me/PyrogramModCommunity")
 
                 # Join a linked chat
-                await app.join_chat(app.get_chat("pyrogramodchat").linked_chat.id)
+                await app.join_chat(app.get_chat("PyrogramModCommunity").linked_chat.id)
         """
         match = self.INVITE_LINK_RE.match(str(chat_id))
 

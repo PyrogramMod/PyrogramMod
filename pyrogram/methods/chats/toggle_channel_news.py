@@ -45,7 +45,7 @@ class ToggleChannelNews:
         Example:
             .. code-block:: python
 
-                await app.toggle_channel_news("pyrogramodchat", True)
+                await app.toggle_channel_news("PyrogramModCommunity", True)
         """
         await self.invoke(
             raw.functions.channels.EditChannelNews(

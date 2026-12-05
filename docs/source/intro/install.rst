@@ -10,7 +10,19 @@ We recommend using the latest versions of both Python 3 and pip.
 Install Pyrogram
 ----------------
 
--   The easiest way to install and upgrade Pyrogram to its latest stable version is by using **pip**:
+-   We recommend `uv <https://docs.astral.sh/uv/>`_ to install Pyrogram in a project:
+
+    .. code-block:: text
+
+        $ uv add pyrogrammod tgcrypto
+
+-   or, in an existing environment:
+
+    .. code-block:: text
+
+        $ uv pip install -U pyrogrammod tgcrypto
+
+-   The easiest way to install and upgrade Pyrogram to its latest stable version with **pip**:
 
     .. code-block:: text
 

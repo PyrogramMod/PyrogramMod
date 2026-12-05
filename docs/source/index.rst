@@ -22,7 +22,7 @@ Welcome to PyrogramMod
             Development
         </a>
         •
-        <a href="https://telegram.me/pyrogramodchat">
+        <a href="https://telegram.me/PyrogramModCommunity">
             News
         </a>
     </p>

@@ -30,64 +30,61 @@ app = Client("my_account")
 
 @app.on_message(filters.private)
 async def hello(client, message):
-    await message.reply("Hello from Pyrogram!")
+    await message.reply("Hello from PyrogramMod!")
 
 
 app.run()
 ```
 
-**Pyrogram** is a modern, elegant and asynchronous [MTProto API](https://docs.pyrogram.org/topics/mtproto-vs-botapi)
-framework. It enables you to easily interact with the main Telegram API through a user account (custom client) or a bot
-identity (bot API alternative) using Python.
-
-### Support
-
-If you'd like to support Pyrogram, you can consider:
-
-- [Become a GitHub sponsor](https://github.com/sponsors/delivrance).
-- [Become a LiberaPay patron](https://liberapay.com/delivrance).
-- [Become an OpenCollective backer](https://opencollective.com/pyrogram).
+**PyrogramMod** is a fork of [Pyrogram](https://github.com/pyrogram/pyrogram) that keeps up with the latest Telegram
+API layers (currently **layer 237**) and the latest [Bot API](https://core.telegram.org/bots/api) features.
+It lets you interact with the main Telegram API through a user account or a bot identity using Python, and it is a
+drop-in replacement: you keep importing `pyrogram`.
 
 ### Key Features
 
-- **Ready**: Install Pyrogram with pip and start building your applications right away.
+- **Up to date**: New layers and Bot API features land here first: rich messages, ephemeral messages, poll options and
+  votes, member tags, communities, on-chain gifts, wallet and more.
 - **Easy**: Makes the Telegram API simple and intuitive, while still allowing advanced usages.
-- **Elegant**: Low-level details are abstracted and re-presented in a more convenient way.
-- **Fast**: Boosted up by [TgCrypto](https://github.com/pyrogram/tgcrypto), a high-performance cryptography library written in C.  
-- **Type-hinted**: Types and methods are all type-hinted, enabling excellent editor support.
+- **Typed, no raw objects**: Public methods take plain parameters and return `pyrogram.types` objects. The raw API stays
+  available through `client.invoke(...)`.
+- **Fast**: Boosted up by [TgCrypto](https://github.com/pyrogram/tgcrypto), a high-performance cryptography library written in C.
 - **Async**: Fully asynchronous (also usable synchronously if wanted, for convenience).
 - **Powerful**: Full access to Telegram's API to execute any official client action and more.
 
 ### Installing
 
+Python 3.10 or newer is required. We recommend [uv](https://docs.astral.sh/uv/):
+
 ``` bash
-pip3 install -U pyrogrammod
+uv add pyrogrammod tgcrypto
 ```
+
+or, in an existing environment:
+
+``` bash
+uv pip install -U pyrogrammod tgcrypto
+```
+
+[TgCrypto](https://github.com/pyrogram/tgcrypto) is optional but recommended: it makes encryption much faster.
+With plain pip it works the same:
+
+``` bash
+pip3 install -U pyrogrammod tgcrypto
+```
+
+Pre-releases (for example `2.5.0b1`) are not installed by default; to try them use
+`uv add --prerelease allow pyrogrammod` or `pip3 install -U --pre pyrogrammod`.
 
 ### Resources
 
-- The docs contain lots of resources to help you get started with Pyrogram: https://docs.pyrogram.org.
-- Seeking extra help? Come join and ask our community: https://telegram.me/pyrogrammodchat.
-- For other kind of inquiries, you can send a [message](https://telegram.me/haskell) or an [e-mail](mailto:dan@pyrogram.org).
+- Documentation: https://pyrogrammod.readthedocs.io/en/latest/
+- Source code and issues: https://github.com/PyrogramMod/PyrogramMod/
+- News: https://telegram.me/PyroGramModNews
+- Community: https://telegram.me/PyrogramModCommunity
 
 ### Copyright & License
 
-- Copyright (C) 2017-2022 Dan <<https://github.com/delivrance>>
+- Copyright (C) 2017-present Dan <<https://github.com/delivrance>> and the PyrogramMod contributors
 - Licensed under the terms of the [GNU Lesser General Public License v3 or later (LGPLv3+)](COPYING.lesser)
-
-### INFO
-
-- 📕 Official Repo: https://github.com/pyrogram/pyrogram
-- 🗞 News: https://telegram.me/pyrogram
-- 💭 Support Group: https://telegram.me/pyrogramchat
-- 📚 Docs: https://docs.pyrogram.org
-------------------------------------------------------------
-- 📕 Un-Official Repo: https://github.com/PyrogramMod/PyrogramMod/
-- 🗞 News: https://telegram.me/PyroGramModNews
-- 💭 Support Group: https://telegram.me/pyrogramodchat
-- 📚 Docs: https://pyrogrammod.readthedocs.io/en/latest/
-------------------------------------------------------------
-
-- Check out the docs at https://docs.pyrogram.org to learn more about Pyrogram, get started right
-away and discover more in-depth material for building your client applications.
-- Join the official channel at https://telegram.me/PyroGramModNews and stay tuned for news, updates and announcements.
+- Original project: https://github.com/pyrogram/pyrogram
