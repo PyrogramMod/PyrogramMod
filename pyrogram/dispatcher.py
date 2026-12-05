@@ -28,7 +28,7 @@ from pyrogram.handlers import (
     UserStatusHandler, RawUpdateHandler, InlineQueryHandler, PollHandler,
     ChosenInlineResultHandler, ChatMemberUpdatedHandler, ChatJoinRequestHandler,
     GuardBotQueryHandler, WidgetQueryHandler, WidgetDataHandler, TranscriptionHandler, ForumTopicUpdatedHandler,
-    BotStarsSubscriptionHandler, FeedSettingsHandler, SimBindStateHandler,
+    BotStarsSubscriptionHandler, FeedSettingsHandler, SimBindStateHandler, EphemeralMessageHandler, EditedEphemeralMessageHandler,
 )
 from pyrogram.raw.types import (
     UpdateNewMessage, UpdateNewChannelMessage, UpdateNewScheduledMessage,
@@ -42,7 +42,7 @@ from pyrogram.raw.types import (
     UpdateBotWidgetQuery, UpdateInlineBotWidgetQuery, UpdateBotWidgetCopyQuery, UpdateBotProfileWidgetQuery,
     UpdateBotProfileWidgetData,
     UpdateMessageWidgetData, UpdateTranscribedAudio, UpdateTranscribedAudioFile, UpdateEditForumTopic,
-    UpdateForYouSettings, UpdateSimBindState,
+    UpdateForYouSettings, UpdateSimBindState, UpdateNewEphemeralMessage, UpdateEditEphemeralMessage,
 )
 
 log = logging.getLogger(__name__)
@@ -66,6 +66,8 @@ class Dispatcher:
     FORUM_TOPIC_UPDATES = (UpdateEditForumTopic,)
     BOT_STARS_SUBSCRIPTION_UPDATES = (UpdateBotStarsSubscription,)
     FEED_SETTINGS_UPDATES = (UpdateForYouSettings,)
+    EPHEMERAL_MESSAGE_UPDATES = (UpdateNewEphemeralMessage,)
+    EDITED_EPHEMERAL_MESSAGE_UPDATES = (UpdateEditEphemeralMessage,)
     SIM_BIND_STATE_UPDATES = (UpdateSimBindState,)
 
     def __init__(self, client: "pyrogram.Client"):
@@ -184,6 +186,18 @@ class Dispatcher:
                 FeedSettingsHandler
             )
 
+        async def ephemeral_message_parser(update, users, chats):
+            return (
+                await pyrogram.types.EphemeralMessage._parse(self.client, update.message, users, chats),
+                EphemeralMessageHandler
+            )
+
+        async def edited_ephemeral_message_parser(update, users, chats):
+            return (
+                await pyrogram.types.EphemeralMessage._parse(self.client, update.message, users, chats),
+                EditedEphemeralMessageHandler
+            )
+
         async def sim_bind_state_parser(update, users, chats):
             return (
                 pyrogram.types.SimBindState._parse(update.state),
@@ -208,6 +222,8 @@ class Dispatcher:
             Dispatcher.FORUM_TOPIC_UPDATES: forum_topic_parser,
             Dispatcher.BOT_STARS_SUBSCRIPTION_UPDATES: bot_stars_subscription_parser,
             Dispatcher.FEED_SETTINGS_UPDATES: feed_settings_parser,
+            Dispatcher.EPHEMERAL_MESSAGE_UPDATES: ephemeral_message_parser,
+            Dispatcher.EDITED_EPHEMERAL_MESSAGE_UPDATES: edited_ephemeral_message_parser,
             Dispatcher.SIM_BIND_STATE_UPDATES: sim_bind_state_parser,
         }
 

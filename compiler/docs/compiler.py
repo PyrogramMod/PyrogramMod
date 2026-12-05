@@ -246,6 +246,8 @@ def pyrogram_api():
             on_forum_topic_updated
             on_bot_stars_subscription
             on_feed_settings
+            on_ephemeral_message
+            on_edited_ephemeral_message
             on_sim_bind_state
         """,
         messages="""
@@ -306,6 +308,11 @@ def pyrogram_api():
             delete_message_reaction
             delete_all_message_reactions
             send_rich_message
+            send_ephemeral_message
+            edit_ephemeral_message
+            delete_ephemeral_message
+            get_welcome_messages
+            delete_welcome_message
             send_rich_message_draft
             edit_rich_message
             get_widget_public_data
@@ -689,6 +696,7 @@ def pyrogram_api():
             PollVote
             PollVotes
             RichMessage
+            EphemeralMessage
             StatsGraph
             VoipModel
             TranscriptionModel

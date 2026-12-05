@@ -20,6 +20,7 @@ from .copy_media_group import CopyMediaGroup
 from .delete_reactions import DeleteReactions
 from .poll_options import PollOptions
 from .rich_messages import RichMessages
+from .ephemeral_messages import EphemeralMessages
 from .transcribe_audio import TranscribeAudio
 from .widget_messages import WidgetMessages, CallModels
 from .copy_message import CopyMessage
@@ -145,6 +146,7 @@ class Messages(
     TranscribeAudio,
     WidgetMessages,
     RichMessages,
+    EphemeralMessages,
     PollOptions,
     DeleteReactions,
     CallModels,

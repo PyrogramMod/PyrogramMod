@@ -35,6 +35,8 @@ from .on_raw_update import OnRawUpdate
 from .on_user_status import OnUserStatus
 from .on_bot_stars_subscription import OnBotStarsSubscription
 from .on_feed_settings import OnFeedSettings
+from .on_ephemeral_message import OnEphemeralMessage
+from .on_edited_ephemeral_message import OnEditedEphemeralMessage
 from .on_sim_bind_state import OnSimBindState
 
 
@@ -58,6 +60,8 @@ class Decorators(
     OnForumTopicUpdated,
     OnBotStarsSubscription,
     OnFeedSettings,
+    OnEphemeralMessage,
+    OnEditedEphemeralMessage,
     OnSimBindState,
 ):
     pass

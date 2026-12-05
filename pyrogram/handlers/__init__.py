@@ -35,4 +35,6 @@ from .raw_update_handler import RawUpdateHandler
 from .user_status_handler import UserStatusHandler
 from .bot_stars_subscription_handler import BotStarsSubscriptionHandler
 from .feed_settings_handler import FeedSettingsHandler
+from .ephemeral_message_handler import EphemeralMessageHandler
+from .edited_ephemeral_message_handler import EditedEphemeralMessageHandler
 from .sim_bind_state_handler import SimBindStateHandler
