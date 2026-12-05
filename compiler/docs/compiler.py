@@ -300,6 +300,11 @@ def pyrogram_api():
             get_discussion_replies_count
             get_custom_emoji_stickers
             get_poll_stats
+            add_poll_option
+            delete_poll_option
+            get_poll_votes
+            delete_message_reaction
+            delete_all_message_reactions
             send_rich_message
             edit_rich_message
             get_widget_public_data
@@ -367,6 +372,7 @@ def pyrogram_api():
             get_users
             get_chat_photos
             get_chat_photos_count
+            get_user_profile_audios
             set_profile_photo
             delete_profile_photos
             set_username
@@ -674,6 +680,8 @@ def pyrogram_api():
             StarGiftUnique
             ResaleGifts
             PollStats
+            PollVote
+            PollVotes
             RichMessage
             StatsGraph
             VoipModel

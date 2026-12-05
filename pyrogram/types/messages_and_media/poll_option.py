@@ -16,6 +16,7 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
+from datetime import datetime
 from typing import Optional
 
 import pyrogram
@@ -38,6 +39,12 @@ class PollOption(Object):
 
         link (:obj:`~pyrogram.types.PollLink`, *optional*):
             Link attached as media to this poll option.
+
+        added_by_id (``int``, *optional*):
+            Unique identifier of the user or chat that added this option. None for the options of the creator.
+
+        addition_date (:py:obj:`~datetime.datetime`, *optional*):
+            When the option was added.
     """
 
     def __init__(
@@ -48,6 +55,8 @@ class PollOption(Object):
         voter_count: int,
         data: bytes,
         link: Optional["pyrogram.types.PollLink"] = None,
+        added_by_id: Optional[int] = None,
+        addition_date: Optional[datetime] = None,
     ):
         super().__init__(client)
 
@@ -55,3 +64,5 @@ class PollOption(Object):
         self.voter_count = voter_count
         self.data = data
         self.link = link
+        self.added_by_id = added_by_id
+        self.addition_date = addition_date

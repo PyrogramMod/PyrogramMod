@@ -57,6 +57,27 @@ class Poll(Object, Update):
         chosen_option_id (``int``, *optional*):
             0-based index of the chosen option), None in case of no vote yet.
 
+        allows_revoting (``bool``, *optional*):
+            True, if the voters can change their vote.
+
+        allows_adding_options (``bool``, *optional*):
+            True, if the voters can add new options.
+
+        shuffle_options (``bool``, *optional*):
+            True, if the options are shown in a random order.
+
+        hide_results_until_closes (``bool``, *optional*):
+            True, if the results are hidden until the poll is closed.
+
+        members_only (``bool``, *optional*):
+            True, if only the members of the chat can vote.
+
+        country_codes (List of ``str``, *optional*):
+            Two-letter codes of the countries whose users can vote. None if everyone can.
+
+        correct_option_ids (List of ``int``, *optional*):
+            0-based identifiers of the correct answer options, for quizzes with several correct answers.
+
         correct_option_id (``int``, *optional*):
             0-based identifier of the correct answer option.
             Available only for polls in the quiz mode, which are closed, or was sent (not forwarded) by the bot or to
@@ -93,6 +114,13 @@ class Poll(Object, Update):
         allows_multiple_answers: bool = None,
         chosen_option_id: Optional[int] = None,
         correct_option_id: Optional[int] = None,
+        correct_option_ids: Optional[List[int]] = None,
+        allows_revoting: Optional[bool] = None,
+        allows_adding_options: Optional[bool] = None,
+        shuffle_options: Optional[bool] = None,
+        hide_results_until_closes: Optional[bool] = None,
+        members_only: Optional[bool] = None,
+        country_codes: Optional[List[str]] = None,
         explanation: Optional[str] = None,
         explanation_entities: Optional[List["types.MessageEntity"]] = None,
         open_period: Optional[int] = None,
@@ -111,6 +139,13 @@ class Poll(Object, Update):
         self.allows_multiple_answers = allows_multiple_answers
         self.chosen_option_id = chosen_option_id
         self.correct_option_id = correct_option_id
+        self.correct_option_ids = correct_option_ids
+        self.allows_revoting = allows_revoting
+        self.allows_adding_options = allows_adding_options
+        self.shuffle_options = shuffle_options
+        self.hide_results_until_closes = hide_results_until_closes
+        self.members_only = members_only
+        self.country_codes = country_codes
         self.explanation = explanation
         self.explanation_entities = explanation_entities
         self.open_period = open_period
@@ -125,6 +160,7 @@ class Poll(Object, Update):
 
         chosen_option_id = None
         correct_option_id = None
+        correct_option_ids = []
         options = []
 
         for i, answer in enumerate(poll.answers):
@@ -139,12 +175,15 @@ class Poll(Object, Update):
 
                 if result.correct:
                     correct_option_id = i
+                    correct_option_ids.append(i)
 
             options.append(
                 types.PollOption(
                     text=answer.text.text,
                     voter_count=voter_count,
                     data=answer.option,
+                    added_by_id=utils.get_peer_id(answer.added_by) if getattr(answer, "added_by", None) else None,
+                    addition_date=utils.timestamp_to_datetime(getattr(answer, "date", None)),
                     link=types.PollLink._parse(client, answer.media) if getattr(answer, "media", None) else None,
                     client=client
                 )
@@ -162,6 +201,13 @@ class Poll(Object, Update):
             allows_multiple_answers=poll.multiple_choice,
             chosen_option_id=chosen_option_id,
             correct_option_id=correct_option_id,
+            correct_option_ids=correct_option_ids or None,
+            allows_revoting=not poll.revoting_disabled,
+            allows_adding_options=bool(poll.open_answers),
+            shuffle_options=bool(poll.shuffle_answers),
+            hide_results_until_closes=bool(poll.hide_results_until_close),
+            members_only=bool(poll.subscribers_only),
+            country_codes=poll.countries_iso2,
             explanation=poll_results.solution,
             explanation_entities=[
                 types.MessageEntity._parse(client, i, {})

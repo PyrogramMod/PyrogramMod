@@ -17,6 +17,8 @@
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
 from .copy_media_group import CopyMediaGroup
+from .delete_reactions import DeleteReactions
+from .poll_options import PollOptions
 from .rich_messages import RichMessages
 from .transcribe_audio import TranscribeAudio
 from .widget_messages import WidgetMessages, CallModels
@@ -143,6 +145,8 @@ class Messages(
     TranscribeAudio,
     WidgetMessages,
     RichMessages,
+    PollOptions,
+    DeleteReactions,
     CallModels,
 ):
     pass

@@ -34,6 +34,13 @@ class SendPoll:
         type: "enums.PollType" = enums.PollType.REGULAR,
         allows_multiple_answers: bool = None,
         correct_option_id: int = None,
+        correct_option_ids: List[int] = None,
+        allows_revoting: bool = None,
+        shuffle_options: bool = None,
+        allow_adding_options: bool = None,
+        hide_results_until_closes: bool = None,
+        members_only: bool = None,
+        country_codes: List[str] = None,
         explanation: str = None,
         explanation_parse_mode: "enums.ParseMode" = None,
         explanation_entities: List["types.MessageEntity"] = None,
@@ -84,6 +91,28 @@ class SendPoll:
 
             correct_option_id (``int``, *optional*):
                 0-based identifier of the correct answer option, required for polls in quiz mode.
+
+            correct_option_ids (List of ``int``, *optional*):
+                0-based identifiers of the correct answer options, for quizzes with several correct answers.
+                Used instead of *correct_option_id*.
+
+            allows_revoting (``bool``, *optional*):
+                Pass False to forbid the voters to change their vote. Defaults to True.
+
+            shuffle_options (``bool``, *optional*):
+                Pass True to show the options in a random order.
+
+            allow_adding_options (``bool``, *optional*):
+                Pass True to let the voters add new options.
+
+            hide_results_until_closes (``bool``, *optional*):
+                Pass True to hide the results until the poll is closed.
+
+            members_only (``bool``, *optional*):
+                Pass True to let only the members of the chat vote.
+
+            country_codes (List of ``str``, *optional*):
+                Two-letter codes of the countries whose users can vote. Everyone can vote by default.
 
             explanation (``str``, *optional*):
                 Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style
@@ -171,9 +200,19 @@ class SendPoll:
                         multiple_choice=allows_multiple_answers,
                         quiz=type == enums.PollType.QUIZ or False,
                         close_period=open_period,
-                        close_date=utils.datetime_to_timestamp(close_date)
+                        close_date=utils.datetime_to_timestamp(close_date),
+                        revoting_disabled=True if allows_revoting is False else None,
+                        shuffle_answers=shuffle_options,
+                        open_answers=allow_adding_options,
+                        hide_results_until_close=hide_results_until_closes,
+                        subscribers_only=members_only,
+                        countries_iso2=country_codes
                     ),
-                    correct_answers=[correct_option_id] if correct_option_id is not None else None,
+                    correct_answers=(
+                        correct_option_ids if correct_option_ids
+                        else [correct_option_id] if correct_option_id is not None
+                        else None
+                    ),
                     solution=solution,
                     solution_entities=solution_entities or []
                 ),

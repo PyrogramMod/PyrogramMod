@@ -23,6 +23,7 @@ from .get_chat_photos_count import GetChatPhotosCount
 from .get_common_chats import GetCommonChats
 from .get_default_emoji_statuses import GetDefaultEmojiStatuses
 from .get_me import GetMe
+from .get_user_profile_audios import GetUserProfileAudios
 from .get_users import GetUsers
 from .set_emoji_status import SetEmojiStatus
 from .set_profile_photo import SetProfilePhoto
@@ -37,6 +38,7 @@ class Users(
     GetChatPhotos,
     SetProfilePhoto,
     DeleteProfilePhotos,
+    GetUserProfileAudios,
     GetUsers,
     GetMe,
     SetUsername,
