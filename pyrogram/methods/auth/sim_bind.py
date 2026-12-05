@@ -16,6 +16,8 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
+from typing import Optional
+
 import pyrogram
 from pyrogram import raw, types
 
@@ -23,19 +25,25 @@ from pyrogram import raw, types
 class SimBind:
     async def get_sim_bind_state(
         self: "pyrogram.Client"
-    ) -> bool:
-        """Ask Telegram to send the SIM binding state of the account.
-
-        The state arrives as an :obj:`~pyrogram.raw.types.UpdateSimBindState` update.
+    ) -> Optional["types.SimBindState"]:
+        """Get the SIM binding state of the account.
 
         .. include:: /_includes/usable-by/users.rst
 
         Returns:
-            ``bool``: True on success.
-        """
-        await self.invoke(raw.functions.account.GetSimBindState())
+            :obj:`~pyrogram.types.SimBindState`: The state, or None if Telegram did not send it.
 
-        return True
+        Example:
+            .. code-block:: python
+
+                state = await app.get_sim_bind_state()
+                print(state.is_bound)
+        """
+        r = await self.invoke(raw.functions.account.GetSimBindState())
+
+        for update in getattr(r, "updates", []):
+            if isinstance(update, raw.types.UpdateSimBindState):
+                return types.SimBindState._parse(update.state)
 
     async def request_sim_bind(
         self: "pyrogram.Client"

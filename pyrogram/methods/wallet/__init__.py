@@ -16,10 +16,16 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
+from .onramp import Onramp
 from .staking import Staking
+from .wallet_misc import WalletMisc
+from .withdraw import Withdraw
 
 
 class Wallet(
-    Staking
+    Onramp,
+    Staking,
+    WalletMisc,
+    Withdraw
 ):
     pass

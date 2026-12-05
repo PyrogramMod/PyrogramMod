@@ -30,6 +30,7 @@ from .send_game import SendGame
 from .send_widget import SendWidget
 from .set_bot_settings import SetBotSettings
 from .invite_users_to_bot import InviteUsersToBot
+from .bot_usernames import BotUsernames
 from .profile_widget import ProfileWidget
 from .send_shared_widget import SendSharedWidget
 from .answer_widget_query import AnswerWidgetQuery
@@ -75,6 +76,7 @@ class Bots(
     SendWidget,
     SetBotSettings,
     InviteUsersToBot,
+    BotUsernames,
     ProfileWidget,
     SendSharedWidget,
     AnswerWidgetQuery,

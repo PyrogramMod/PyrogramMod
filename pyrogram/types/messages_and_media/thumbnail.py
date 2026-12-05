@@ -79,7 +79,7 @@ class Thumbnail(Object):
 
         parsed_thumbs = []
 
-        for thumb in raw_thumbs:
+        for thumb in raw_thumbs or []:
             if not isinstance(thumb, raw.types.PhotoSize):
                 continue
 

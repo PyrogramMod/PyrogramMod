@@ -456,6 +456,10 @@
         "reply_markup": "Inline keyboard"
       }
     },
+    "BotInlineMessageWidget": {
+      "desc": "",
+      "params": {}
+    },
     "BotInlineResult": {
       "desc": "Generic result",
       "params": {
@@ -491,6 +495,10 @@
         "date": "When was this media last updated.",
         "media": "The actual photo/video."
       }
+    },
+    "BotProfileWidget": {
+      "desc": "",
+      "params": {}
     },
     "BotVerification": {
       "desc": "Describes a bot verification icon ».",
@@ -631,6 +639,30 @@
         "timezone_id": "An ID of one of the timezones returned by help.getTimezonesList.    The timezone ID is contained timezone.id, a human-readable, localized name of the timezone is available in timezone.name and the timezone.utc_offset field contains the UTC offset in seconds, which may be displayed in hh:mm format by the client together with the human-readable name (i.e. $name UTC -01:00).",
         "weekly_open": "A list of time intervals (max 28) represented by businessWeeklyOpen », indicating the opening hours of their business."
       }
+    },
+    "ButtonTypeDefault": {
+      "desc": "",
+      "params": {}
+    },
+    "ButtonTypeRequestGeoLocation": {
+      "desc": "",
+      "params": {}
+    },
+    "ButtonTypeRequestPeer": {
+      "desc": "",
+      "params": {}
+    },
+    "ButtonTypeRequestPhone": {
+      "desc": "",
+      "params": {}
+    },
+    "ButtonTypeRequestPoll": {
+      "desc": "",
+      "params": {}
+    },
+    "ButtonTypeSimpleWebView": {
+      "desc": "",
+      "params": {}
     },
     "CdnConfig": {
       "desc": "Configuration for CDN file downloads.",
@@ -1717,6 +1749,10 @@
         "user_id": "User identifier"
       }
     },
+    "CurrencyRate": {
+      "desc": "",
+      "params": {}
+    },
     "DataJSON": {
       "desc": "Represents a json-encoded object",
       "params": {
@@ -2209,6 +2245,10 @@
         "link": "URL"
       }
     },
+    "ExportedNoPaidMessagesToken": {
+      "desc": "",
+      "params": {}
+    },
     "ExportedStoryLink": {
       "desc": "Represents a story deep link.",
       "params": {
@@ -2224,6 +2264,30 @@
         "need_check": "If set, the country/text fields will not be set, and the fact check must be fetched manually by the client (if it isn't already cached with the key specified in hash) using bundled messages.getFactCheck requests, when the message with the factcheck scrolls into view.",
         "text": "The fact-check."
       }
+    },
+    "FeedItemInterestCategories": {
+      "desc": "",
+      "params": {}
+    },
+    "FeedItemMessage": {
+      "desc": "",
+      "params": {}
+    },
+    "FeedItemMessageGroup": {
+      "desc": "",
+      "params": {}
+    },
+    "FeedPosition": {
+      "desc": "",
+      "params": {}
+    },
+    "FeedSettings": {
+      "desc": "",
+      "params": {}
+    },
+    "FeedSourcesSettings": {
+      "desc": "",
+      "params": {}
     },
     "FileHash": {
       "desc": "SHA256 Hash of an uploaded file, to be checked for validity after download",
@@ -2486,6 +2550,46 @@
         "url": "Webapp URL"
       }
     },
+    "InlineButtonTypeBuy": {
+      "desc": "",
+      "params": {}
+    },
+    "InlineButtonTypeCallback": {
+      "desc": "",
+      "params": {}
+    },
+    "InlineButtonTypeCopy": {
+      "desc": "",
+      "params": {}
+    },
+    "InlineButtonTypeDisabled": {
+      "desc": "",
+      "params": {}
+    },
+    "InlineButtonTypeGame": {
+      "desc": "",
+      "params": {}
+    },
+    "InlineButtonTypeSwitchInline": {
+      "desc": "",
+      "params": {}
+    },
+    "InlineButtonTypeUrl": {
+      "desc": "",
+      "params": {}
+    },
+    "InlineButtonTypeUrlAuth": {
+      "desc": "",
+      "params": {}
+    },
+    "InlineButtonTypeUserProfile": {
+      "desc": "",
+      "params": {}
+    },
+    "InlineButtonTypeWebView": {
+      "desc": "",
+      "params": {}
+    },
     "InlineQueryPeerTypeBotPM": {
       "desc": "Peer type: private chat with a bot.",
       "params": {}
@@ -2508,6 +2612,10 @@
     },
     "InlineQueryPeerTypeSameBotPM": {
       "desc": "Peer type: private chat with the bot itself",
+      "params": {}
+    },
+    "InputAiComposeStyle": {
+      "desc": "",
       "params": {}
     },
     "InputAiComposeToneDefault": {
@@ -2668,6 +2776,14 @@
         "reply_markup": "Inline keyboard"
       }
     },
+    "InputBotInlineMessageWidget": {
+      "desc": "",
+      "params": {}
+    },
+    "InputBotInlineMessageWidgetId": {
+      "desc": "",
+      "params": {}
+    },
     "InputBotInlineResult": {
       "desc": "An inline bot result",
       "params": {
@@ -2771,6 +2887,10 @@
         "non_contacts": "All private chats with non-contacts.",
         "users": "Only private chats with the specified users."
       }
+    },
+    "InputButtonTypeRequestPeer": {
+      "desc": "",
+      "params": {}
     },
     "InputChannel": {
       "desc": "Represents a channel",
@@ -2951,6 +3071,18 @@
         "parts": "Number of saved parts"
       }
     },
+    "InputFeedEvent": {
+      "desc": "",
+      "params": {}
+    },
+    "InputFeedPost": {
+      "desc": "",
+      "params": {}
+    },
+    "InputFeedPostText": {
+      "desc": "",
+      "params": {}
+    },
     "InputFile": {
       "desc": "Defines a file saved in parts using the method upload.saveFilePart.",
       "params": {
@@ -3046,6 +3178,14 @@
         "video_channel": "groupCallStreamChannel.channel value of the video channel to fetch; unified video uses channel 1. Omit together with video_quality to fetch audio",
         "video_quality": "Selected video quality (0 = lowest, 1 = medium, 2 = best)"
       }
+    },
+    "InputInlineButtonTypeUrlAuth": {
+      "desc": "",
+      "params": {}
+    },
+    "InputInlineButtonTypeUserProfile": {
+      "desc": "",
+      "params": {}
     },
     "InputInvoiceBusinessBotTransferStars": {
       "desc": "Transfer stars from the balance of a user account connected to a business bot, to the balance of the business bot, see here » for more info on the full flow.",
@@ -3403,6 +3543,14 @@
         "optional": "If not set, a WEBPAGE_NOT_FOUND RPC error will be emitted if a webpage preview cannot be generated for the specified url; otherwise, no error will be emitted (unless the provided message is also empty, in which case a MESSAGE_EMPTY will be emitted, instead).",
         "url": "The URL to use for the link preview."
       }
+    },
+    "InputMediaWidget": {
+      "desc": "",
+      "params": {}
+    },
+    "InputMediaWidgetId": {
+      "desc": "",
+      "params": {}
     },
     "InputMessageCallbackQuery": {
       "desc": "Used by bots for fetching information about the message that originated a callback query",
@@ -4022,6 +4170,22 @@
       "desc": "",
       "params": {}
     },
+    "InputShareThemeGift": {
+      "desc": "",
+      "params": {}
+    },
+    "InputSimBindDiagnosticEvent": {
+      "desc": "",
+      "params": {}
+    },
+    "InputSimBindDiagnosticSubscription": {
+      "desc": "",
+      "params": {}
+    },
+    "InputSimInfo": {
+      "desc": "",
+      "params": {}
+    },
     "InputSingleMedia": {
       "desc": "A single media in an album or grouped media sent with messages.sendMultiMedia.",
       "params": {
@@ -4258,6 +4422,10 @@
         "slug": "Unique theme ID obtained from a theme deep link »"
       }
     },
+    "InputTonConnectOauthSession": {
+      "desc": "",
+      "params": {}
+    },
     "InputUser": {
       "desc": "Defines a user for further interaction.",
       "params": {
@@ -4299,6 +4467,18 @@
       "params": {
         "slug": "Unique wallpaper ID"
       }
+    },
+    "InputWalletCardSticker": {
+      "desc": "",
+      "params": {}
+    },
+    "InputWalletImported": {
+      "desc": "",
+      "params": {}
+    },
+    "InputWalletNew": {
+      "desc": "",
+      "params": {}
     },
     "InputWebDocument": {
       "desc": "The document",
@@ -4568,6 +4748,14 @@
         "url": "Web app url"
       }
     },
+    "KeyboardInlineButton": {
+      "desc": "",
+      "params": {}
+    },
+    "KeyboardInlineButtonRow": {
+      "desc": "",
+      "params": {}
+    },
     "LabeledPrice": {
       "desc": "This object represents a portion of the price for goods or services.",
       "params": {
@@ -4781,6 +4969,10 @@
         "from_request": "We have allowed the bot to send us messages using bots.allowSendMessage »."
       }
     },
+    "MessageActionBotInvite": {
+      "desc": "",
+      "params": {}
+    },
     "MessageActionChangeCommunity": {
       "desc": "",
       "params": {}
@@ -4847,6 +5039,10 @@
     },
     "MessageActionChatJoinedByRequest": {
       "desc": "A user was accepted into the group by an admin",
+      "params": {}
+    },
+    "MessageActionChatJoinedViaCommunity": {
+      "desc": "",
       "params": {}
     },
     "MessageActionChatMigrateTo": {
@@ -4967,6 +5163,10 @@
         "winners_count": "Number of winners in the giveaway"
       }
     },
+    "MessageActionGramTransfer": {
+      "desc": "",
+      "params": {}
+    },
     "MessageActionGroupCall": {
       "desc": "A video chat/livestream was started or terminated.",
       "params": {
@@ -5024,6 +5224,10 @@
         "new_value": "New protection status.",
         "prev_value": "Previous protection status (if true, the chat was protected). May be equal to new_value when replying to requests, see here » for more info on the full flow."
       }
+    },
+    "MessageActionNoPaidMessagesTokenUsed": {
+      "desc": "",
+      "params": {}
     },
     "MessageActionPaidMessagesPrice": {
       "desc": "The price of paid messages » in this chat was changed.",
@@ -5200,6 +5404,10 @@
         "upgraded": "This gift was upgraded to a collectible gift »."
       }
     },
+    "MessageActionStarGiftOnchainOffer": {
+      "desc": "",
+      "params": {}
+    },
     "MessageActionStarGiftPurchaseOffer": {
       "desc": "Contains an offer to purchase a collectible gift », see here » for the full flow.",
       "params": {
@@ -5323,6 +5531,10 @@
       "params": {}
     },
     "MessageActionUserUpdatedPhoto": {
+      "desc": "",
+      "params": {}
+    },
+    "MessageActionWalletTonConnectRequest": {
       "desc": "",
       "params": {}
     },
@@ -5508,6 +5720,10 @@
         "offset": "Offset of message entity within message (in UTF-16 code units)",
         "url": "The actual URL"
       }
+    },
+    "MessageEntityTonAddress": {
+      "desc": "",
+      "params": {}
     },
     "MessageEntityUnderline": {
       "desc": "Message entity representing underlined text.",
@@ -5754,6 +5970,10 @@
         "webpage": "Webpage preview"
       }
     },
+    "MessageMediaWidget": {
+      "desc": "",
+      "params": {}
+    },
     "MessagePeerReaction": {
       "desc": "How a certain peer reacted to the message",
       "params": {
@@ -5989,6 +6209,30 @@
       "desc": "Notifications generated by all users.",
       "params": {}
     },
+    "OnrampAvailability": {
+      "desc": "",
+      "params": {}
+    },
+    "OnrampLimits": {
+      "desc": "",
+      "params": {}
+    },
+    "OnrampMethodAvailability": {
+      "desc": "",
+      "params": {}
+    },
+    "OnrampProviderInfo": {
+      "desc": "",
+      "params": {}
+    },
+    "OnrampQuote": {
+      "desc": "",
+      "params": {}
+    },
+    "OnrampSession": {
+      "desc": "",
+      "params": {}
+    },
     "OutboxReadDate": {
       "desc": "Exact read date of a private message we sent to another user.",
       "params": {
@@ -6040,6 +6284,10 @@
       "desc": "",
       "params": {}
     },
+    "PageBlockButtonRow": {
+      "desc": "",
+      "params": {}
+    },
     "PageBlockChannel": {
       "desc": "Reference to a telegram channel",
       "params": {
@@ -6070,6 +6318,10 @@
     },
     "PageBlockDivider": {
       "desc": "An empty block separating a page",
+      "params": {}
+    },
+    "PageBlockDocument": {
+      "desc": "",
       "params": {}
     },
     "PageBlockEmbed": {
@@ -6103,6 +6355,10 @@
       "params": {
         "text": "Contents"
       }
+    },
+    "PageBlockGroup": {
+      "desc": "",
+      "params": {}
     },
     "PageBlockHeader": {
       "desc": "Page header",
@@ -6255,6 +6511,10 @@
         "loop": "Whether the video is set to loop",
         "video_id": "Video ID"
       }
+    },
+    "PageButton": {
+      "desc": "",
+      "params": {}
     },
     "PageCaption": {
       "desc": "Page caption",
@@ -7278,6 +7538,10 @@
         "text": "Error message to be shown to the user"
       }
     },
+    "RichButtonStyle": {
+      "desc": "",
+      "params": {}
+    },
     "RichMessage": {
       "desc": "",
       "params": {}
@@ -7661,6 +7925,10 @@
       "desc": "",
       "params": {}
     },
+    "SendMessageStopDraftAction": {
+      "desc": "",
+      "params": {}
+    },
     "SendMessageTextDraftAction": {
       "desc": "Used by bots to implement live message streaming ».",
       "params": {
@@ -7701,6 +7969,30 @@
       "params": {
         "progress": "Progress percentage"
       }
+    },
+    "ShareThemeBackdropOption": {
+      "desc": "",
+      "params": {}
+    },
+    "ShareThemeBackdrops": {
+      "desc": "",
+      "params": {}
+    },
+    "ShareThemeBackdropsNotModified": {
+      "desc": "",
+      "params": {}
+    },
+    "ShareThemeDefault": {
+      "desc": "",
+      "params": {}
+    },
+    "ShareThemeEmojiBackdrop": {
+      "desc": "",
+      "params": {}
+    },
+    "ShareThemeGift": {
+      "desc": "",
+      "params": {}
     },
     "ShippingOption": {
       "desc": "Shipping option",
@@ -8533,6 +8825,10 @@
       "desc": "",
       "params": {}
     },
+    "TextButton": {
+      "desc": "",
+      "params": {}
+    },
     "TextCashtag": {
       "desc": "",
       "params": {}
@@ -8643,6 +8939,10 @@
         "text": "Text"
       }
     },
+    "TextTonAddress": {
+      "desc": "",
+      "params": {}
+    },
     "TextUnderline": {
       "desc": "Underlined text",
       "params": {
@@ -8726,6 +9026,22 @@
         "title": "Title of the todo list, maximum length equal to todo_title_length_max »."
       }
     },
+    "TonConnectManifest": {
+      "desc": "",
+      "params": {}
+    },
+    "TonConnectNextEventId": {
+      "desc": "",
+      "params": {}
+    },
+    "TonConnectRequest": {
+      "desc": "",
+      "params": {}
+    },
+    "TonConnectSession": {
+      "desc": "",
+      "params": {}
+    },
     "TopPeer": {
       "desc": "Top peer",
       "params": {
@@ -8779,6 +9095,10 @@
     },
     "TopPeerCategoryPhoneCalls": {
       "desc": "Most frequently called users",
+      "params": {}
+    },
+    "TranscriptionModel": {
+      "desc": "",
       "params": {}
     },
     "UpdateAiComposeTones": {
@@ -8944,6 +9264,18 @@
         "user_id": "User who sent the query"
       }
     },
+    "UpdateBotProfileWidget": {
+      "desc": "",
+      "params": {}
+    },
+    "UpdateBotProfileWidgetData": {
+      "desc": "",
+      "params": {}
+    },
+    "UpdateBotProfileWidgetQuery": {
+      "desc": "",
+      "params": {}
+    },
     "UpdateBotPurchasedPaidMedia": {
       "desc": "Bots only: a user has purchased a paid media.",
       "params": {
@@ -8960,6 +9292,10 @@
         "shipping_address": "User specified shipping address",
         "user_id": "User who sent the query"
       }
+    },
+    "UpdateBotStarsSubscription": {
+      "desc": "",
+      "params": {}
     },
     "UpdateBotStopped": {
       "desc": "A bot was stopped or re-started.",
@@ -8987,6 +9323,14 @@
         "query_id": "Query identifier",
         "timeout": "Query timeout"
       }
+    },
+    "UpdateBotWidgetCopyQuery": {
+      "desc": "",
+      "params": {}
+    },
+    "UpdateBotWidgetQuery": {
+      "desc": "",
+      "params": {}
     },
     "UpdateBusinessBotCallbackQuery": {
       "desc": "A callback button sent via a business connection was pressed, and the button data was sent to the bot that created the button.",
@@ -9289,6 +9633,10 @@
       "desc": "",
       "params": {}
     },
+    "UpdateEditForumTopic": {
+      "desc": "",
+      "params": {}
+    },
     "UpdateEditMessage": {
       "desc": "A message was edited",
       "params": {
@@ -9324,6 +9672,10 @@
         "date": "Date of change"
       }
     },
+    "UpdateEphemeralBotCallbackQuery": {
+      "desc": "",
+      "params": {}
+    },
     "UpdateFavedStickers": {
       "desc": "The list of favorited stickers was changed, the client should call messages.getFavedStickers to refetch the new list",
       "params": {}
@@ -9335,6 +9687,10 @@
         "pts": "Event count after generation",
         "pts_count": "Number of events that were generated"
       }
+    },
+    "UpdateForYouSettings": {
+      "desc": "",
+      "params": {}
     },
     "UpdateGeoLiveViewed": {
       "desc": "Live geoposition message was viewed",
@@ -9403,6 +9759,10 @@
         "query_id": "Query ID",
         "user_id": "ID of the user that pressed the button"
       }
+    },
+    "UpdateInlineBotWidgetQuery": {
+      "desc": "",
+      "params": {}
     },
     "UpdateJoinChatWebViewDecision": {
       "desc": "",
@@ -9479,6 +9839,10 @@
         "saved_peer_id": "If set, the reactions are in the specified monoforum topic ».",
         "top_msg_id": "Forum topic ID"
       }
+    },
+    "UpdateMessageWidgetData": {
+      "desc": "",
+      "params": {}
     },
     "UpdateMonoForumNoPaidException": {
       "desc": "An admin has (un)exempted this monoforum topic » from payment to send messages using account.toggleNoPaidMessagesException.",
@@ -9761,6 +10125,10 @@
       "desc": "Some featured stickers were marked as read",
       "params": {}
     },
+    "UpdateReadFeed": {
+      "desc": "",
+      "params": {}
+    },
     "UpdateReadHistoryInbox": {
       "desc": "Incoming messages were read",
       "params": {
@@ -9862,6 +10230,10 @@
         "story_id": "ID of the story we reacted to"
       }
     },
+    "UpdateSentWalletTransaction": {
+      "desc": "",
+      "params": {}
+    },
     "UpdateServiceNotification": {
       "desc": "A service message for the user.",
       "params": {
@@ -9938,6 +10310,10 @@
         "pts_count": "PTS count",
         "ttl_period": "Time To Live of the message, once message.date+message.ttl_period === time(), the message will be deleted on the server, and must be deleted locally as well."
       }
+    },
+    "UpdateSimBindState": {
+      "desc": "",
+      "params": {}
     },
     "UpdateSmsJob": {
       "desc": "A new SMS job was received",
@@ -10034,6 +10410,10 @@
         "transcription_id": "Transcription ID"
       }
     },
+    "UpdateTranscribedAudioFile": {
+      "desc": "",
+      "params": {}
+    },
     "UpdateUser": {
       "desc": "User (user and/or userFull) information was updated.",
       "params": {
@@ -10078,6 +10458,22 @@
         "top_msg_id": "If set, this notification was sent within a bot forum topic ».",
         "user_id": "User id"
       }
+    },
+    "UpdateWalletGaslessInfo": {
+      "desc": "",
+      "params": {}
+    },
+    "UpdateWalletState": {
+      "desc": "",
+      "params": {}
+    },
+    "UpdateWalletTonConnectPendingDisconnect": {
+      "desc": "",
+      "params": {}
+    },
+    "UpdateWalletTonConnectSession": {
+      "desc": "",
+      "params": {}
     },
     "UpdateWebBrowserException": {
       "desc": "",
@@ -10339,6 +10735,10 @@
         "flags": "Flags, see TL conditional fields"
       }
     },
+    "UserWallet": {
+      "desc": "",
+      "params": {}
+    },
     "Username": {
       "desc": "Contains information about a username.",
       "params": {
@@ -10373,6 +10773,10 @@
         "sticker_id": "Sticker ID",
         "stickerset": "Stickerset"
       }
+    },
+    "VoipModel": {
+      "desc": "",
+      "params": {}
     },
     "WallPaper": {
       "desc": "Represents a wallpaper based on an image.",
@@ -10413,6 +10817,110 @@
         "second_background_color": "Used for gradient » and freeform gradient » fills.",
         "third_background_color": "Used for freeform gradient » fills."
       }
+    },
+    "WalletOnchainGiftActionBuy": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletOnchainGiftActionChangePrice": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletOnchainGiftActionDelist": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletOnchainGiftActionOfferAccept": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletOnchainGiftActionOfferCancel": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletOnchainGiftActionOfferCreate": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletOnchainGiftActionOfferDecline": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletOnchainGiftActionOfferExpire": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletOwnershipProof": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletStakingActionDeposit": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletStakingActionWithdraw": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletStakingActionWithdrawPending": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletStakingInfo": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletStakingPrepared": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletState": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletStateEmpty": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletTransaction": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletTransactionPeerAddress": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletTransactionPeerChannel": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletTransactionPeerOnchainGift": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletTransactionPeerOnramp": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletTransactionPeerStaking": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletTransactionPeerTelegramGift": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletTransactionPeerUnsupported": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletTransactionPeerUser": {
+      "desc": "",
+      "params": {}
+    },
+    "WalletUserAddress": {
+      "desc": "",
+      "params": {}
     },
     "WebAuthorization": {
       "desc": "Represents a bot logged in using the Telegram login widget",
@@ -10572,6 +11080,18 @@
         "query_id": "Webview session ID (only returned by inline button mini apps, menu button mini apps, attachment menu mini apps).",
         "url": "Webview URL to open"
       }
+    },
+    "WidgetQueryTypeData": {
+      "desc": "",
+      "params": {}
+    },
+    "WidgetQueryTypeSentTransaction": {
+      "desc": "",
+      "params": {}
+    },
+    "WidgetQueryTypeSignData": {
+      "desc": "",
+      "params": {}
     },
     "account.AuthorizationForm": {
       "desc": "Telegram Passport authorization form",
@@ -10801,6 +11321,14 @@
         "length": "The length of the verification code"
       }
     },
+    "account.SimBindChallenge": {
+      "desc": "",
+      "params": {}
+    },
+    "account.SimBindState": {
+      "desc": "",
+      "params": {}
+    },
     "account.Takeout": {
       "desc": "Takeout info",
       "params": {
@@ -10907,6 +11435,10 @@
         "bytes": "authorizes key",
         "id": "current user identifier"
       }
+    },
+    "auth.FirebasePnvIntent": {
+      "desc": "",
+      "params": {}
     },
     "auth.LoggedOut": {
       "desc": "Future auth token » to be used on subsequent authorizations",
@@ -11199,6 +11731,14 @@
         "users": "Related user information"
       }
     },
+    "communities.ParticipantJoinedChats": {
+      "desc": "",
+      "params": {}
+    },
+    "communities.PeerLinkRequests": {
+      "desc": "",
+      "params": {}
+    },
     "contacts.Blocked": {
       "desc": "Full list of blocked users.",
       "params": {
@@ -11287,6 +11827,46 @@
     },
     "contacts.TopPeersNotModified": {
       "desc": "Top peer info hasn't changed",
+      "params": {}
+    },
+    "ephemeral.WelcomeMessages": {
+      "desc": "",
+      "params": {}
+    },
+    "ephemeral.WelcomeMessagesNotModified": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.FeedMessages": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.FeedMessagesNotModified": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.ForYouFeed": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.HiddenChannel": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.HiddenChannels": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.InterestCategories": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.InterestCategoriesNotModified": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.InterestCategory": {
+      "desc": "",
       "params": {}
     },
     "fragment.CollectibleInfo": {
@@ -11637,6 +12217,10 @@
         "users": "Users mentioned in the results"
       }
     },
+    "messages.BotWidgetQueryAnswer": {
+      "desc": "",
+      "params": {}
+    },
     "messages.ChannelMessages": {
       "desc": "Channel messages",
       "params": {
@@ -11708,6 +12292,10 @@
         "flags": "Flags, see TL conditional fields",
         "result_text": "The modified message."
       }
+    },
+    "messages.ComposedRichMessageWithAI": {
+      "desc": "",
+      "params": {}
     },
     "messages.DhConfig": {
       "desc": "New set of configuring parameters.",
@@ -12223,6 +12811,10 @@
         "result": "Text+entities, for each input message."
       }
     },
+    "messages.TranslatedRichMessage": {
+      "desc": "",
+      "params": {}
+    },
     "messages.VotesList": {
       "desc": "How users voted in a poll",
       "params": {
@@ -12251,6 +12843,18 @@
       }
     },
     "messages.WebViewResult": {
+      "desc": "",
+      "params": {}
+    },
+    "messages.WidgetPublicData": {
+      "desc": "",
+      "params": {}
+    },
+    "messages.WidgetPublicDataNotModified": {
+      "desc": "",
+      "params": {}
+    },
+    "mnemonic.DecryptedKeyPart": {
       "desc": "",
       "params": {}
     },
@@ -12293,6 +12897,10 @@
         "count": "Total number of active affiliations",
         "users": "Peers mentioned in connected_bots"
       }
+    },
+    "payments.CurrencyRates": {
+      "desc": "",
+      "params": {}
     },
     "payments.ExportedInvoice": {
       "desc": "Exported invoice deep link",
@@ -12489,6 +13097,30 @@
     },
     "payments.StarGiftCollectionsNotModified": {
       "desc": "The list of star gift collections » hasn't changed.",
+      "params": {}
+    },
+    "payments.StarGiftDepositPayload": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.StarGiftOnchainFixedSalePayload": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.StarGiftOnchainOfferTx": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.StarGiftOnchainOfferTxInitState": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.StarGiftOnchainOfferTxMessage": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.StarGiftOnchainSalePayload": {
+      "desc": "",
       "params": {}
     },
     "payments.StarGiftUpgradeAttributes": {
@@ -12973,6 +13605,14 @@
         "views_count": "Total number of story views"
       }
     },
+    "toncenter.ApiResponse": {
+      "desc": "",
+      "params": {}
+    },
+    "toncenter.StreamingUrl": {
+      "desc": "",
+      "params": {}
+    },
     "updates.ChannelDifference": {
       "desc": "The new updates",
       "params": {
@@ -13125,6 +13765,66 @@
         "count": "Total number of users (bigger than the users specified in users)",
         "users": "Subset of users."
       }
+    },
+    "wallet.Card": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.CardSticker": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.EncryptedSecretPhrasePart": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.ExistingBalance": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.HolderDc": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.NftAttribute": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.NftItem": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.NftItems": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.ProofChallenge": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.SecretPhraseParts": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectChallenge": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectPending": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectSessions": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.Transactions": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.UserAddresses": {
+      "desc": "",
+      "params": {}
     }
   },
   "method": {
@@ -13273,6 +13973,14 @@
         "phone_code": "SMS code, for more info click here »",
         "phone_code_hash": "Phone code hash, for more info click here »"
       }
+    },
+    "account.ConfirmSimBind": {
+      "desc": "",
+      "params": {}
+    },
+    "account.ConfirmSimBindOutbound": {
+      "desc": "",
+      "params": {}
     },
     "account.CreateBusinessChatLink": {
       "desc": "Create a business chat deep link ».",
@@ -13527,6 +14235,10 @@
         "types": "Requested value types"
       }
     },
+    "account.GetSimBindState": {
+      "desc": "",
+      "params": {}
+    },
     "account.GetTheme": {
       "desc": "Get theme information",
       "params": {
@@ -13656,6 +14368,22 @@
         "photo_id": "Dialog photo ID",
         "reason": "Report reason"
       }
+    },
+    "account.ReportSimBindDiagnostics": {
+      "desc": "",
+      "params": {}
+    },
+    "account.ReportSimState": {
+      "desc": "",
+      "params": {}
+    },
+    "account.RequestSimBind": {
+      "desc": "",
+      "params": {}
+    },
+    "account.RequestSimBindOutbound": {
+      "desc": "",
+      "params": {}
     },
     "account.ResendPasswordEmail": {
       "desc": "Resend the code to verify an email to use as 2FA recovery method.",
@@ -14088,6 +14816,10 @@
         "unsave": "If false, installs (saves) the tone; if true, uninstalls (unsaves) it"
       }
     },
+    "aicompose.SetChatStyle": {
+      "desc": "",
+      "params": {}
+    },
     "aicompose.UpdateTone": {
       "desc": "Edit a custom AI composer tone » previously created by the current user. Only the fields whose flag is set will be modified.",
       "params": {
@@ -14120,6 +14852,10 @@
         "phone_code_hash": "Phone code hash from auth.sendCode",
         "phone_number": "Phone number"
       }
+    },
+    "auth.CancelWebTokenAuthorization": {
+      "desc": "",
+      "params": {}
     },
     "auth.CheckPaidAuth": {
       "desc": "Checks the status of a login payment.",
@@ -14161,6 +14897,10 @@
         "except_ids": "List of already logged-in user IDs, to prevent logging in twice with the same user"
       }
     },
+    "auth.FinishFirebasePnvLogin": {
+      "desc": "",
+      "params": {}
+    },
     "auth.FinishPasskeyLogin": {
       "desc": "Complete login with a passkey over an unauthenticated connection, see here » for more info.",
       "params": {
@@ -14169,6 +14909,10 @@
         "from_auth_key_id": "Auth key ID for the connection to from_dc_id (use the permanent auth key ID if PFS is enabled); set only if the user's DC is different from the DC used for the initial auth.initPasskeyLogin.",
         "from_dc_id": "DC ID used for the initial auth.initPasskeyLogin request; set only if the user's DC is different from the DC used for the initial auth.initPasskeyLogin."
       }
+    },
+    "auth.FirebasePnvSignUp": {
+      "desc": "",
+      "params": {}
     },
     "auth.ImportAuthorization": {
       "desc": "Logs in a user using a key transmitted from his native data-center.",
@@ -14199,6 +14943,10 @@
         "api_id": "API ID",
         "web_auth_token": "The authorization token"
       }
+    },
+    "auth.InitFirebasePnvLogin": {
+      "desc": "",
+      "params": {}
     },
     "auth.InitPasskeyLogin": {
       "desc": "Initialize login with a passkey over an unauthenticated connection, see here » for more info.",
@@ -14300,6 +15048,10 @@
         "media": "The photo/video preview, uploaded using messages.uploadMedia."
       }
     },
+    "bots.AddUsername": {
+      "desc": "",
+      "params": {}
+    },
     "bots.AllowSendMessage": {
       "desc": "Allow the specified bot to send us messages",
       "params": {
@@ -14369,6 +15121,14 @@
         "new_media": "The new photo/video preview, uploaded using messages.uploadMedia."
       }
     },
+    "bots.EditProfileWidgetChatData": {
+      "desc": "",
+      "params": {}
+    },
+    "bots.EditProfileWidgetData": {
+      "desc": "",
+      "params": {}
+    },
     "bots.ExportBotToken": {
       "desc": "Export the bot token of a managed bot »; can only be called by the manager bot.",
       "params": {
@@ -14433,6 +15193,14 @@
         "bot": "The bot that owns the Main Mini App."
       }
     },
+    "bots.GetProfileWidgetPublicData": {
+      "desc": "",
+      "params": {}
+    },
+    "bots.GetProfileWidgetQueryAnswer": {
+      "desc": "",
+      "params": {}
+    },
     "bots.GetRequestedWebViewButton": {
       "desc": "Fetch the peer request button a bot prepared for a Mini App with bots.requestWebViewButton, invoked when the Mini App emits a web_app_request_chat event, see here » for more info.",
       "params": {
@@ -14447,6 +15215,10 @@
         "custom_method": "Identifier of the custom method to invoke",
         "params": "Method parameters"
       }
+    },
+    "bots.RemoveUsername": {
+      "desc": "",
+      "params": {}
     },
     "bots.ReorderPreviewMedias": {
       "desc": "Reorder a main mini app previews, see here » for more info.",
@@ -14521,6 +15293,10 @@
         "button": "Bot menu button action",
         "user_id": "User ID"
       }
+    },
+    "bots.SetBotSettings": {
+      "desc": "",
+      "params": {}
     },
     "bots.SetCustomVerification": {
       "desc": "Verify a user or chat on behalf of an organization ».",
@@ -14654,6 +15430,10 @@
         "channel": "The supergroup/channel.",
         "participant": "Participant to ban"
       }
+    },
+    "channels.EditChannelNews": {
+      "desc": "",
+      "params": {}
     },
     "channels.EditLocation": {
       "desc": "Edit location of geogroup, see here » for more info on geogroups.",
@@ -15176,6 +15956,10 @@
       "desc": "Generates a temporary profile link for the currently logged-in user.",
       "params": {}
     },
+    "contacts.ExportNoPaidMessagesToken": {
+      "desc": "",
+      "params": {}
+    },
     "contacts.GetBirthdays": {
       "desc": "Fetch all users with birthdays that fall within +1/-1 days, relative to the current day: this method should be invoked by clients every 6-8 hours, and if the result is non-empty, it should be used to appropriately update locally cached birthday information in user.birthday.",
       "params": {}
@@ -15259,6 +16043,10 @@
         "contacts": "List of contacts to import"
       }
     },
+    "contacts.ImportNoPaidMessagesToken": {
+      "desc": "",
+      "params": {}
+    },
     "contacts.ResetSaved": {
       "desc": "Removes all contacts without an associated Telegram account.",
       "params": {}
@@ -15321,11 +16109,27 @@
         "note": "The note."
       }
     },
+    "ephemeral.DeleteAllWelcomeMessages": {
+      "desc": "",
+      "params": {}
+    },
     "ephemeral.DeleteMessage": {
       "desc": "",
       "params": {}
     },
+    "ephemeral.DeleteWelcomeMessage": {
+      "desc": "",
+      "params": {}
+    },
+    "ephemeral.EditMessage": {
+      "desc": "",
+      "params": {}
+    },
     "ephemeral.GetCallbackAnswer": {
+      "desc": "",
+      "params": {}
+    },
+    "ephemeral.GetWelcomeMessages": {
       "desc": "",
       "params": {}
     },
@@ -15334,6 +16138,62 @@
       "params": {}
     },
     "ephemeral.SendMessage": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.DislikePost": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.GetFeed": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.GetForYou": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.GetHiddenChannels": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.GetInterestCategories": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.GetSettings": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.GetSponsoredMessages": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.LikePost": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.ReadFeed": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.SetChannelHidden": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.SetForYouSettings": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.SetInterestCategories": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.SetSelectedTab": {
+      "desc": "",
+      "params": {}
+    },
+    "feed.TranslatePosts": {
       "desc": "",
       "params": {}
     },
@@ -15899,6 +16759,10 @@
         "reply_markup": "Reply markup for inline keyboards"
       }
     },
+    "messages.EditInlineBotMessageWidgetData": {
+      "desc": "",
+      "params": {}
+    },
     "messages.EditMessage": {
       "desc": "Edit message",
       "params": {
@@ -15916,12 +16780,20 @@
         "schedule_repeat_period": "Once sent, this message will be automatically re-scheduled to be re-sent again this many seconds in the future, see here » for more info on repeating scheduled messages."
       }
     },
+    "messages.EditMessageWidgetData": {
+      "desc": "",
+      "params": {}
+    },
     "messages.EditQuickReplyShortcut": {
       "desc": "Rename a quick reply shortcut.\nThis will emit an updateQuickReplies update to other logged-in sessions.",
       "params": {
         "shortcut": "New shortcut name.",
         "shortcut_id": "Shortcut ID."
       }
+    },
+    "messages.EditWidgetData": {
+      "desc": "",
+      "params": {}
     },
     "messages.ExportBotToken": {
       "desc": "",
@@ -16055,6 +16927,10 @@
         "password": "For buttons requiring you to verify your identity with your 2FA password, the SRP payload generated using SRP.",
         "peer": "Where was the inline keyboard sent"
       }
+    },
+    "messages.GetBotWidgetQueryAnswer": {
+      "desc": "",
+      "params": {}
     },
     "messages.GetChatInviteImporters": {
       "desc": "Get info about the users that joined the chat using a specific chat invite",
@@ -16620,6 +17496,14 @@
         "saved_peer_id": "Search within the saved message dialog » with this ID."
       }
     },
+    "messages.GetShareTheme": {
+      "desc": "",
+      "params": {}
+    },
+    "messages.GetShareThemeBackdrops": {
+      "desc": "",
+      "params": {}
+    },
     "messages.GetSplitRanges": {
       "desc": "Get message ranges for saving the user's chat history",
       "params": {}
@@ -16666,6 +17550,14 @@
         "limit": "Maximum number of results to return, see pagination"
       }
     },
+    "messages.GetTranscriptionLangs": {
+      "desc": "",
+      "params": {}
+    },
+    "messages.GetTranscriptionModels": {
+      "desc": "",
+      "params": {}
+    },
     "messages.GetUnreadMentions": {
       "desc": "Get unread messages where we were mentioned",
       "params": {
@@ -16706,6 +17598,10 @@
         "top_msg_id": "If set, considers only reactions to messages within the specified forum topic"
       }
     },
+    "messages.GetVoipModels": {
+      "desc": "",
+      "params": {}
+    },
     "messages.GetWebPage": {
       "desc": "Get instant view page",
       "params": {
@@ -16722,6 +17618,10 @@
       }
     },
     "messages.GetWebViewResult": {
+      "desc": "",
+      "params": {}
+    },
+    "messages.GetWidgetPublicData": {
       "desc": "",
       "params": {}
     },
@@ -16769,6 +17669,10 @@
         "archived": "Whether to archive stickerset",
         "stickerset": "Stickerset to install"
       }
+    },
+    "messages.InviteUsersToBot": {
+      "desc": "",
+      "params": {}
     },
     "messages.MarkDialogUnread": {
       "desc": "Manually mark dialog as unread",
@@ -16941,6 +17845,10 @@
         "peer": "The secret chat to report"
       }
     },
+    "messages.ReportFeedEvents": {
+      "desc": "",
+      "params": {}
+    },
     "messages.ReportMessagesDelivery": {
       "desc": "Used for Telegram Gateway verification messages »: indicate to the server that one or more messages were received by the client, if requested by the message.report_delivery_until_date flag or the equivalent flag in push notifications.",
       "params": {
@@ -16956,6 +17864,10 @@
         "id": "The InputDocument of the listened song",
         "listened_duration": "Accumulated playing time in whole seconds"
       }
+    },
+    "messages.ReportNotSpam": {
+      "desc": "",
+      "params": {}
     },
     "messages.ReportReaction": {
       "desc": "Report a message reaction",
@@ -17440,6 +18352,10 @@
         "shipping_options": "A vector of available shipping options."
       }
     },
+    "messages.SetBotWidgetQueryAnswer": {
+      "desc": "",
+      "params": {}
+    },
     "messages.SetChatAvailableReactions": {
       "desc": "Change the set of message reactions » that can be used in a certain group, supergroup or channel",
       "params": {
@@ -17531,6 +18447,10 @@
         "score": "New score",
         "user_id": "User identifier"
       }
+    },
+    "messages.SetShareTheme": {
+      "desc": "",
+      "params": {}
     },
     "messages.SetTyping": {
       "desc": "Sends a current user typing event (see SendMessageAction for all event types) to a conversation partner or group.",
@@ -17664,6 +18584,10 @@
         "peer": "Peer ID where the voice message was sent"
       }
     },
+    "messages.TranscribeAudioFile": {
+      "desc": "",
+      "params": {}
+    },
     "messages.TranslateRichMessage": {
       "desc": "",
       "params": {}
@@ -17766,6 +18690,10 @@
         "random_id": "The ad's unique ID."
       }
     },
+    "payments.AcceptStarGiftOnchainOffer": {
+      "desc": "",
+      "params": {}
+    },
     "payments.ApplyGiftCode": {
       "desc": "Apply a Telegram Premium giftcode »",
       "params": {
@@ -17795,11 +18723,23 @@
         "user_id": "The ID of the user whose subscription should be (un)cancelled"
       }
     },
+    "payments.BuyStarGiftOnchain": {
+      "desc": "",
+      "params": {}
+    },
     "payments.CanPurchaseStore": {
       "desc": "Checks whether a purchase is possible. Must be called before in-store purchase, official apps only.",
       "params": {
         "purpose": "Payment purpose."
       }
+    },
+    "payments.CancelStarGiftOnchainOffer": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.CancelStarGiftOnchainSale": {
+      "desc": "",
+      "params": {}
     },
     "payments.ChangeStarsSubscription": {
       "desc": "Activate or deactivate a Telegram Star subscription ».",
@@ -17849,6 +18789,10 @@
         "stargift": "1 to 4 owned collectible gifts of the same type to use for crafting ». The first gift's ID is reused if crafting succeeds."
       }
     },
+    "payments.CreateOnrampSession": {
+      "desc": "",
+      "params": {}
+    },
     "payments.CreateStarGiftCollection": {
       "desc": "Create a star gift collection ».",
       "params": {
@@ -17857,12 +18801,28 @@
         "title": "Title of the collection."
       }
     },
+    "payments.DeclineStarGiftOnchainOffer": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.DeleteStarGift": {
+      "desc": "",
+      "params": {}
+    },
     "payments.DeleteStarGiftCollection": {
       "desc": "Delete a star gift collection ».",
       "params": {
         "collection_id": "ID of the collection.",
         "peer": "Peer that owns the collection."
       }
+    },
+    "payments.DepositStarGift": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.DisplayStarGift": {
+      "desc": "",
+      "params": {}
     },
     "payments.EditConnectedStarRefBot": {
       "desc": "Leave a bot's affiliate program »",
@@ -17917,12 +18877,36 @@
         "offset": "Offset for pagination."
       }
     },
+    "payments.GetCurrencyRates": {
+      "desc": "",
+      "params": {}
+    },
     "payments.GetGiveawayInfo": {
       "desc": "Obtain information about a Telegram Premium giveaway ».",
       "params": {
         "msg_id": "Message ID of the messageActionGiveawayLaunch service message",
         "peer": "The peer where the giveaway was posted."
       }
+    },
+    "payments.GetOnrampAvailability": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.GetOnrampBaseCurrencies": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.GetOnrampLimits": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.GetOnrampProviders": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.GetOnrampQuote": {
+      "desc": "",
+      "params": {}
     },
     "payments.GetPaymentForm": {
       "desc": "Get a payment form",
@@ -17960,6 +18944,10 @@
         "sort_by_price": "Sort gifts by price (ascending).",
         "stars_only": "Only return gifts that can be bought using Stars."
       }
+    },
+    "payments.GetResaleStarGiftsMerged": {
+      "desc": "",
+      "params": {}
     },
     "payments.GetSavedInfo": {
       "desc": "Get saved payment information",
@@ -18214,6 +19202,10 @@
         "slug": "Identifier of the collectible gift: equal to starGiftUnique.slug."
       }
     },
+    "payments.SendStarGiftOnchainOffer": {
+      "desc": "",
+      "params": {}
+    },
     "payments.SendStarsForm": {
       "desc": "Make a payment using Telegram Stars, see here » for more info.",
       "params": {
@@ -18255,6 +19247,10 @@
         "title": "Title of the collection, to rename the collection."
       }
     },
+    "payments.UpdateStarGiftOnchainPrice": {
+      "desc": "",
+      "params": {}
+    },
     "payments.UpdateStarGiftPrice": {
       "desc": "A collectible gift we own » can be put up for sale on the gift marketplace » with this method, see here » for more info.",
       "params": {
@@ -18278,6 +19274,14 @@
         "invoice": "Invoice",
         "save": "Save order information to re-use it for future orders"
       }
+    },
+    "payments.WithdrawStarGift": {
+      "desc": "",
+      "params": {}
+    },
+    "payments.WithdrawStarsRevenueToWallet": {
+      "desc": "",
+      "params": {}
     },
     "phone.AcceptCall": {
       "desc": "Accept incoming call, see here » for more info on the full flow.",
@@ -19199,6 +20203,14 @@
         "title": "New album title."
       }
     },
+    "toncenter.GetStreamingUrl": {
+      "desc": "",
+      "params": {}
+    },
+    "toncenter.PerformApiRequest": {
+      "desc": "",
+      "params": {}
+    },
     "updates.GetChannelDifference": {
       "desc": "Returns the difference between the current state of updates of a certain channel and transmitted.",
       "params": {
@@ -19338,6 +20350,122 @@
         "birthday": "The birthday to suggest.",
         "id": "The user that will receive the suggested birthday date."
       }
+    },
+    "wallet.DisableBackup": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.EnableBackup": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.ExportSecretPhrase": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.FetchEncryptedSecretPhrasePart": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetBackupHolderDcs": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetExistingWaltBalance": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetGaslessInfo": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetNfts": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetProofChallenge": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetStakingInfo": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetState": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetTransactions": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetTransactionsByIDs": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetTransactionsByMsgHash": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.GetUserAddresses": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.ReplaceWallet": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.SendTransfer": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.SetCardStickers": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.Stake": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectClaimRequest": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectCloseSession": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectCreateSession": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectGetPending": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectGetSessions": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectNextEventId": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectRegisterKey": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectSubmitConnectResult": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.TonConnectSubmitResponse": {
+      "desc": "",
+      "params": {}
+    },
+    "wallet.Unstake": {
+      "desc": "",
+      "params": {}
     }
   },
   "type": {
@@ -19434,6 +20562,9 @@
     "BotPreviewMedia": {
       "desc": "Represents a Main Mini App preview media, see here » for more info."
     },
+    "BotProfileWidget": {
+      "desc": ""
+    },
     "BotVerification": {
       "desc": "Describes a bot verification icon »."
     },
@@ -19472,6 +20603,9 @@
     },
     "BusinessWorkHours": {
       "desc": "Specifies a set of Telegram Business opening hours."
+    },
+    "ButtonType": {
+      "desc": ""
     },
     "CdnConfig": {
       "desc": "Configuration for CDN file downloads."
@@ -19572,6 +20706,9 @@
     "ContactStatus": {
       "desc": "Contact status: online / offline."
     },
+    "CurrencyRate": {
+      "desc": ""
+    },
     "DataJSON": {
       "desc": "Represent a JSON-encoded object"
     },
@@ -19659,11 +20796,26 @@
     "ExportedMessageLink": {
       "desc": "HTTP link and embed info of channel message"
     },
+    "ExportedNoPaidMessagesToken": {
+      "desc": ""
+    },
     "ExportedStoryLink": {
       "desc": "Represents a story deep link"
     },
     "FactCheck": {
       "desc": "Represents a fact-check » created by an independent fact-checker."
+    },
+    "FeedItem": {
+      "desc": ""
+    },
+    "FeedPosition": {
+      "desc": ""
+    },
+    "FeedSettings": {
+      "desc": ""
+    },
+    "FeedSourcesSettings": {
+      "desc": ""
     },
     "FileHash": {
       "desc": "Hash of an uploaded file, to be checked for validity after download"
@@ -19725,8 +20877,14 @@
     "InlineBotWebView": {
       "desc": "Specifies an inline mode mini app button, shown on top of the inline query results list."
     },
+    "InlineButtonType": {
+      "desc": ""
+    },
     "InlineQueryPeerType": {
       "desc": "Inline query peer type."
+    },
+    "InputAiComposeStyle": {
+      "desc": ""
     },
     "InputAiComposeTone": {
       "desc": "References an AI composer tone », either a built-in default tone or a custom one (by ID or slug)."
@@ -19799,6 +20957,9 @@
     },
     "InputEncryptedFile": {
       "desc": "Object sets encrypted file for attachment"
+    },
+    "InputFeedEvent": {
+      "desc": ""
     },
     "InputFile": {
       "desc": "Defines a file uploaded by the client."
@@ -19881,6 +21042,15 @@
     "InputSecureValue": {
       "desc": "Secure value, for more info see the passport docs »"
     },
+    "InputSimBindDiagnosticEvent": {
+      "desc": ""
+    },
+    "InputSimBindDiagnosticSubscription": {
+      "desc": ""
+    },
+    "InputSimInfo": {
+      "desc": ""
+    },
     "InputSingleMedia": {
       "desc": "A single media in an album or grouped media sent with messages.sendMultiMedia."
     },
@@ -19908,11 +21078,20 @@
     "InputThemeSettings": {
       "desc": "Theme settings"
     },
+    "InputTonConnectOauthSession": {
+      "desc": ""
+    },
     "InputUser": {
       "desc": "Defines a user for subsequent interaction."
     },
     "InputWallPaper": {
       "desc": "Wallpaper"
+    },
+    "InputWalletCardSticker": {
+      "desc": ""
+    },
+    "InputWalletReplacement": {
+      "desc": ""
     },
     "InputWebDocument": {
       "desc": "Specifies a document that will have to be downloaded from the URL by the telegram servers"
@@ -19940,6 +21119,12 @@
     },
     "KeyboardButtonStyle": {
       "desc": "This constructor allows setting a custom background color and custom emoji label for a button, see here » for more info."
+    },
+    "KeyboardInlineButton": {
+      "desc": ""
+    },
+    "KeyboardInlineButtonRow": {
+      "desc": ""
     },
     "LabeledPrice": {
       "desc": "Labeled pricetag"
@@ -20025,6 +21210,24 @@
     "NotifyPeer": {
       "desc": "Object defines the set of users and/or groups that generate notifications."
     },
+    "OnrampAvailability": {
+      "desc": ""
+    },
+    "OnrampLimits": {
+      "desc": ""
+    },
+    "OnrampMethodAvailability": {
+      "desc": ""
+    },
+    "OnrampProviderInfo": {
+      "desc": ""
+    },
+    "OnrampQuote": {
+      "desc": ""
+    },
+    "OnrampSession": {
+      "desc": ""
+    },
     "OutboxReadDate": {
       "desc": "Exact read date of a private message we sent to another user."
     },
@@ -20033,6 +21236,9 @@
     },
     "PageBlock": {
       "desc": "Represents an instant view page element"
+    },
+    "PageButton": {
+      "desc": ""
     },
     "PageCaption": {
       "desc": "Page caption"
@@ -20214,6 +21420,9 @@
     "RestrictionReason": {
       "desc": "Restriction reason"
     },
+    "RichButtonStyle": {
+      "desc": ""
+    },
     "RichMessage": {
       "desc": ""
     },
@@ -20279,6 +21488,15 @@
     },
     "SendMessageAction": {
       "desc": "User actions. Use this to provide users with detailed info about their chat partner's actions: typing or sending attachments of all kinds."
+    },
+    "ShareTheme": {
+      "desc": ""
+    },
+    "ShareThemeBackdropOption": {
+      "desc": ""
+    },
+    "ShareThemeBackdrops": {
+      "desc": ""
     },
     "ShippingOption": {
       "desc": "Shipping options"
@@ -20451,6 +21669,18 @@
     "TodoList": {
       "desc": "Represents a todo list »."
     },
+    "TonConnectManifest": {
+      "desc": ""
+    },
+    "TonConnectNextEventId": {
+      "desc": ""
+    },
+    "TonConnectRequest": {
+      "desc": ""
+    },
+    "TonConnectSession": {
+      "desc": ""
+    },
     "TopPeer": {
       "desc": "Top peer"
     },
@@ -20459,6 +21689,9 @@
     },
     "TopPeerCategoryPeers": {
       "desc": "Top peers by top peer category"
+    },
+    "TranscriptionModel": {
+      "desc": ""
     },
     "Update": {
       "desc": "Object contains info on events occurred."
@@ -20481,17 +21714,44 @@
     "UserStatus": {
       "desc": "User online status"
     },
+    "UserWallet": {
+      "desc": ""
+    },
     "Username": {
       "desc": "Contains information about a username"
     },
     "VideoSize": {
       "desc": "Represents an animated video thumbnail"
     },
+    "VoipModel": {
+      "desc": ""
+    },
     "WallPaper": {
       "desc": "Object contains info on a wallpaper."
     },
     "WallPaperSettings": {
       "desc": "Wallpaper rendering information."
+    },
+    "WalletOnchainGiftAction": {
+      "desc": ""
+    },
+    "WalletOwnershipProof": {
+      "desc": ""
+    },
+    "WalletStakingAction": {
+      "desc": ""
+    },
+    "WalletState": {
+      "desc": ""
+    },
+    "WalletTransaction": {
+      "desc": ""
+    },
+    "WalletTransactionPeer": {
+      "desc": ""
+    },
+    "WalletUserAddress": {
+      "desc": ""
     },
     "WebAuthorization": {
       "desc": "Web authorization"
@@ -20515,6 +21775,9 @@
       "desc": "Contains the webview URL with appropriate theme and user info parameters added"
     },
     "WebViewResultUrl": {
+      "desc": ""
+    },
+    "WidgetQueryType": {
       "desc": ""
     },
     "X": {
@@ -20589,6 +21852,12 @@
     "account.SentEmailCode": {
       "desc": "The email code that was sent"
     },
+    "account.SimBindChallenge": {
+      "desc": ""
+    },
+    "account.SimBindState": {
+      "desc": ""
+    },
     "account.Takeout": {
       "desc": "Takeout info"
     },
@@ -20618,6 +21887,9 @@
     },
     "auth.ExportedAuthorization": {
       "desc": "Exported authorization"
+    },
+    "auth.FirebasePnvIntent": {
+      "desc": ""
     },
     "auth.LoggedOut": {
       "desc": "Future auth token » to be used on subsequent authorizations"
@@ -20682,6 +21954,12 @@
     "chatlists.ExportedInvites": {
       "desc": "A list of exported chat folder deep links »."
     },
+    "communities.ParticipantJoinedChats": {
+      "desc": ""
+    },
+    "communities.PeerLinkRequests": {
+      "desc": ""
+    },
     "contacts.Blocked": {
       "desc": "Info on users from the current user's black list."
     },
@@ -20705,6 +21983,30 @@
     },
     "contacts.TopPeers": {
       "desc": "Top peers"
+    },
+    "ephemeral.WelcomeMessages": {
+      "desc": ""
+    },
+    "feed.FeedMessages": {
+      "desc": ""
+    },
+    "feed.ForYouFeed": {
+      "desc": ""
+    },
+    "feed.HiddenChannel": {
+      "desc": ""
+    },
+    "feed.HiddenChannels": {
+      "desc": ""
+    },
+    "feed.InputFeedPost": {
+      "desc": ""
+    },
+    "feed.InterestCategories": {
+      "desc": ""
+    },
+    "feed.InterestCategory": {
+      "desc": ""
     },
     "fragment.CollectibleInfo": {
       "desc": "Info about a fragment collectible."
@@ -20808,6 +22110,9 @@
     "messages.BotResults": {
       "desc": "Result of a query to an inline bot"
     },
+    "messages.BotWidgetQueryAnswer": {
+      "desc": ""
+    },
     "messages.ChatAdminsWithInvites": {
       "desc": "Info about chat invites generated by admins."
     },
@@ -20828,6 +22133,9 @@
     },
     "messages.ComposedMessageWithAI": {
       "desc": "Represents a message modified by AI."
+    },
+    "messages.ComposedRichMessageWithAI": {
+      "desc": ""
     },
     "messages.DhConfig": {
       "desc": "Contains Diffie-Hellman key generation protocol parameters."
@@ -20885,6 +22193,9 @@
     },
     "messages.InvitedUsers": {
       "desc": "Contains info about successfully or unsuccessfully invited » users."
+    },
+    "messages.Message": {
+      "desc": "Single message with auxiliary data."
     },
     "messages.MessageEditData": {
       "desc": "Message edit data for media"
@@ -20976,6 +22287,12 @@
     "messages.WebViewResult": {
       "desc": ""
     },
+    "messages.WidgetPublicData": {
+      "desc": ""
+    },
+    "mnemonic.DecryptedKeyPart": {
+      "desc": ""
+    },
     "payments.BankCardData": {
       "desc": "Credit card info, provided by the card's bank(s)"
     },
@@ -20987,6 +22304,9 @@
     },
     "payments.ConnectedStarRefBots": {
       "desc": "Active affiliations"
+    },
+    "payments.CurrencyRates": {
+      "desc": ""
     },
     "payments.ExportedInvoice": {
       "desc": "Exported invoice"
@@ -21023,6 +22343,21 @@
     },
     "payments.StarGiftCollections": {
       "desc": "Represents a list of star gift collections »."
+    },
+    "payments.StarGiftDepositPayload": {
+      "desc": ""
+    },
+    "payments.StarGiftOnchainOfferTx": {
+      "desc": ""
+    },
+    "payments.StarGiftOnchainOfferTxInitState": {
+      "desc": ""
+    },
+    "payments.StarGiftOnchainOfferTxMessage": {
+      "desc": ""
+    },
+    "payments.StarGiftOnchainSalePayload": {
+      "desc": ""
     },
     "payments.StarGiftUpgradeAttributes": {
       "desc": "List of just the collectible attributes that may appear for a gift type once it's upgraded to a collectible gift »."
@@ -21156,6 +22491,15 @@
     "stories.StoryViewsList": {
       "desc": "Reaction and view counters for a story"
     },
+    "string": {
+      "desc": "A basic bare type. Values of type string look differently depending on the length L of the string being serialized:"
+    },
+    "toncenter.ApiResponse": {
+      "desc": ""
+    },
+    "toncenter.StreamingUrl": {
+      "desc": ""
+    },
     "updates.ChannelDifference": {
       "desc": "Contains the difference (new messages) between our local channel state and the remote state"
     },
@@ -21182,6 +22526,57 @@
     },
     "users.Users": {
       "desc": "Describes a list of users (or bots)."
+    },
+    "wallet.Card": {
+      "desc": ""
+    },
+    "wallet.CardSticker": {
+      "desc": ""
+    },
+    "wallet.EncryptedSecretPhrasePart": {
+      "desc": ""
+    },
+    "wallet.ExistingBalance": {
+      "desc": ""
+    },
+    "wallet.HolderDc": {
+      "desc": ""
+    },
+    "wallet.NftAttribute": {
+      "desc": ""
+    },
+    "wallet.NftItem": {
+      "desc": ""
+    },
+    "wallet.NftItems": {
+      "desc": ""
+    },
+    "wallet.ProofChallenge": {
+      "desc": ""
+    },
+    "wallet.SecretPhraseParts": {
+      "desc": ""
+    },
+    "wallet.StakingInfo": {
+      "desc": ""
+    },
+    "wallet.StakingPrepared": {
+      "desc": ""
+    },
+    "wallet.TonConnectChallenge": {
+      "desc": ""
+    },
+    "wallet.TonConnectPending": {
+      "desc": ""
+    },
+    "wallet.TonConnectSessions": {
+      "desc": ""
+    },
+    "wallet.Transactions": {
+      "desc": ""
+    },
+    "wallet.UserAddresses": {
+      "desc": ""
     }
   }
 }

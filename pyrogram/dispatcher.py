@@ -28,7 +28,7 @@ from pyrogram.handlers import (
     UserStatusHandler, RawUpdateHandler, InlineQueryHandler, PollHandler,
     ChosenInlineResultHandler, ChatMemberUpdatedHandler, ChatJoinRequestHandler,
     GuardBotQueryHandler, WidgetQueryHandler, WidgetDataHandler, TranscriptionHandler, ForumTopicUpdatedHandler,
-    BotStarsSubscriptionHandler,
+    BotStarsSubscriptionHandler, FeedSettingsHandler, SimBindStateHandler,
 )
 from pyrogram.raw.types import (
     UpdateNewMessage, UpdateNewChannelMessage, UpdateNewScheduledMessage,
@@ -42,6 +42,7 @@ from pyrogram.raw.types import (
     UpdateBotWidgetQuery, UpdateInlineBotWidgetQuery, UpdateBotWidgetCopyQuery, UpdateBotProfileWidgetQuery,
     UpdateBotProfileWidgetData,
     UpdateMessageWidgetData, UpdateTranscribedAudio, UpdateTranscribedAudioFile, UpdateEditForumTopic,
+    UpdateForYouSettings, UpdateSimBindState,
 )
 
 log = logging.getLogger(__name__)
@@ -64,6 +65,8 @@ class Dispatcher:
     TRANSCRIPTION_UPDATES = (UpdateTranscribedAudio, UpdateTranscribedAudioFile)
     FORUM_TOPIC_UPDATES = (UpdateEditForumTopic,)
     BOT_STARS_SUBSCRIPTION_UPDATES = (UpdateBotStarsSubscription,)
+    FEED_SETTINGS_UPDATES = (UpdateForYouSettings,)
+    SIM_BIND_STATE_UPDATES = (UpdateSimBindState,)
 
     def __init__(self, client: "pyrogram.Client"):
         self.client = client
@@ -175,6 +178,18 @@ class Dispatcher:
                 BotStarsSubscriptionHandler,
             )
 
+        async def feed_settings_parser(update, users, chats):
+            return (
+                pyrogram.types.FeedSettings._parse(update.settings),
+                FeedSettingsHandler
+            )
+
+        async def sim_bind_state_parser(update, users, chats):
+            return (
+                pyrogram.types.SimBindState._parse(update.state),
+                SimBindStateHandler
+            )
+
         self.update_parsers = {
             Dispatcher.NEW_MESSAGE_UPDATES: message_parser,
             Dispatcher.EDIT_MESSAGE_UPDATES: edited_message_parser,
@@ -192,6 +207,8 @@ class Dispatcher:
             Dispatcher.TRANSCRIPTION_UPDATES: transcription_parser,
             Dispatcher.FORUM_TOPIC_UPDATES: forum_topic_parser,
             Dispatcher.BOT_STARS_SUBSCRIPTION_UPDATES: bot_stars_subscription_parser,
+            Dispatcher.FEED_SETTINGS_UPDATES: feed_settings_parser,
+            Dispatcher.SIM_BIND_STATE_UPDATES: sim_bind_state_parser,
         }
 
         self.update_parsers = {key: value for key_tuple, value in self.update_parsers.items() for key in key_tuple}

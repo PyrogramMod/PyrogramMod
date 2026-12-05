@@ -19,6 +19,7 @@
 from .add_contact import AddContact
 from .delete_contacts import DeleteContacts
 from .get_contacts import GetContacts
+from .no_paid_messages_token import NoPaidMessagesToken
 from .get_contacts_count import GetContactsCount
 from .import_contacts import ImportContacts
 
@@ -28,6 +29,7 @@ class Contacts(
     DeleteContacts,
     ImportContacts,
     GetContactsCount,
-    AddContact
+    AddContact,
+    NoPaidMessagesToken
 ):
     pass

@@ -182,6 +182,9 @@ class Message(Object, Update):
         giveaway (:obj:`~pyrogram.types.Giveaway`, *optional*):
             Message is a giveaway, information about the giveaway.
 
+        rich_message (:obj:`~pyrogram.types.RichMessage`, *optional*):
+            Message is a rich message, information about the rich message.
+
         video (:obj:`~pyrogram.types.Video`, *optional*):
             Message is a video, information about the video.
 
@@ -368,6 +371,7 @@ class Message(Object, Update):
             widget: "types.Widget" = None,
             story: "types.Story" = None,
             giveaway: "types.Giveaway" = None,
+            rich_message: "types.RichMessage" = None,
             video: "types.Video" = None,
             voice: "types.Voice" = None,
             video_note: "types.VideoNote" = None,
@@ -472,6 +476,7 @@ class Message(Object, Update):
         self.voice = voice
         self.story = story
         self.giveaway = giveaway
+        self.rich_message = rich_message
         self.video_note = video_note
         self.caption = caption
         self.contact = contact
@@ -735,6 +740,7 @@ class Message(Object, Update):
             widget = None
             story = None
             giveaway = None
+            rich_message = None
             audio = None
             voice = None
             animation = None
@@ -746,6 +752,9 @@ class Message(Object, Update):
             web_page = None
             poll = None
             dice = None
+
+            if getattr(message, "rich_message", None):
+                rich_message = types.RichMessage._parse(client, message.rich_message)
 
             media = message.media
             media_type = None
@@ -966,6 +975,7 @@ class Message(Object, Update):
                 widget=widget,
                 story=story,
                 giveaway=giveaway,
+                rich_message=rich_message,
                 video=video,
                 alternative_videos=types.List(alternative_videos) if alternative_videos else None,
                 video_note=video_note,

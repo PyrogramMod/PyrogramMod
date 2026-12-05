@@ -18,6 +18,7 @@
 
 from .sent_code import SentCode
 from .sim_bind_challenge import SimBindChallenge
+from .sim_bind_state import SimBindState
 from .terms_of_service import TermsOfService
 
-__all__ = ["TermsOfService", "SentCode", "SimBindChallenge"]
+__all__ = ["TermsOfService", "SentCode", "SimBindChallenge", "SimBindState"]

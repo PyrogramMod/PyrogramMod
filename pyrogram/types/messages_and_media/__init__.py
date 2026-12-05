@@ -46,7 +46,10 @@ from .link_preview_options import LinkPreviewOptions
 from .message_reactions import MessageReactions
 from .star_gift import StarGift, StarGiftUnique
 from .poll_stats import PollStats
+from .transcription_model import TranscriptionModel
+from .voip_model import VoipModel
 from .resale_gifts import ResaleGifts
+from .rich_message import RichMessage
 from .stats_graph import StatsGraph
 from .web_view_result import WebViewResult
 from .callback_answer import CallbackAnswer
@@ -59,7 +62,7 @@ __all__ = [
     "Animation", "Audio", "Contact", "Document", "Game", "Location", "Message", "MessageEntity", "Photo", "Thumbnail",
     "StrippedThumbnail", "Poll", "PollLink", "PollOption", "Sticker", "Venue", "Video", "VideoNote", "Voice",
     "WebPage", "LinkPreviewOptions", "Dice", "Reaction", "WebAppData", "MessageReactions", "Story", "Giveaway", "AlternativeVideo",
-    "StarGift", "StarGiftUnique", "PollStats", "ResaleGifts", "StatsGraph",
+    "StarGift", "StarGiftUnique", "PollStats", "ResaleGifts", "RichMessage", "StatsGraph", "TranscriptionModel", "VoipModel",
     "WebViewResult", "CallbackAnswer", "Widget",
     "WidgetDataUpdate", "TranscribedAudio", "TranscriptionUpdate",
 ]

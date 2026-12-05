@@ -245,6 +245,8 @@ def pyrogram_api():
             on_transcription
             on_forum_topic_updated
             on_bot_stars_subscription
+            on_feed_settings
+            on_sim_bind_state
         """,
         messages="""
         Messages
@@ -298,6 +300,12 @@ def pyrogram_api():
             get_discussion_replies_count
             get_custom_emoji_stickers
             get_poll_stats
+            send_rich_message
+            edit_rich_message
+            get_widget_public_data
+            get_bot_widget_query_answer
+            get_voip_models
+            get_transcription_models
             request_chat_join_web_view
             get_web_browser_settings
             update_web_browser_settings
@@ -396,6 +404,8 @@ def pyrogram_api():
             import_contacts
             get_contacts
             get_contacts_count
+            export_no_paid_messages_token
+            import_no_paid_messages_token
         """,
         password="""
         Password
@@ -423,6 +433,8 @@ def pyrogram_api():
             answer_web_app_query
             send_streaming_text
             get_bot_access_settings
+            add_bot_username
+            remove_bot_username
             edit_bot_access_settings
             confirm_bot_connection
             answer_guard_bot_query
@@ -446,6 +458,15 @@ def pyrogram_api():
             get_unique_gift
             delete_gift
             get_merged_resale_gifts
+            buy_star_gift_onchain
+            cancel_star_gift_onchain_sale
+            update_star_gift_onchain_price
+            send_star_gift_onchain_offer
+            accept_star_gift_onchain_offer
+            cancel_star_gift_onchain_offer
+            decline_star_gift_onchain_offer
+            deposit_star_gift
+            display_star_gift
         """,
         communities="""
         Communities
@@ -466,6 +487,7 @@ def pyrogram_api():
             toggle_forum
             get_share_theme_backdrops
             set_chat_share_theme
+            set_chat_ai_style
             get_chat_share_theme
             get_monoforum_dialogs
             get_monoforum_history
@@ -496,6 +518,17 @@ def pyrogram_api():
             get_staking_info
             stake
             unstake
+            get_wallet_backup_holder_dcs
+            get_ton_connect_next_event_id
+            withdraw_star_gift
+            withdraw_stars_revenue_to_wallet
+            get_onramp_providers
+            get_onramp_availability
+            get_onramp_base_currencies
+            get_onramp_limits
+            get_onramp_quote
+            create_onramp_session
+            get_currency_rates
         """,
         help="""
         Help
@@ -516,6 +549,7 @@ def pyrogram_api():
             send_recovery_code
             recover_password
             accept_terms_of_service
+            cancel_web_token_authorization
             get_sim_bind_state
             request_sim_bind
             confirm_sim_bind
@@ -579,6 +613,7 @@ def pyrogram_api():
             CommunityPeerLinkRequest
             CommunityPeerLinkRequests
             MonoforumDialog
+            NoPaidMessagesToken
             WebBrowserSettings
             ChatPhoto
             ChatMember
@@ -639,7 +674,10 @@ def pyrogram_api():
             StarGiftUnique
             ResaleGifts
             PollStats
+            RichMessage
             StatsGraph
+            VoipModel
+            TranscriptionModel
             LinkPreviewOptions
             WebViewResult
             CallbackAnswer
@@ -723,6 +761,7 @@ def pyrogram_api():
         Authorization
             SentCode
             SimBindChallenge
+            SimBindState
             TermsOfService
         """,
         feed="""
@@ -737,6 +776,15 @@ def pyrogram_api():
         Payments
             BotStarsSubscription
             WalletStakingInfo
+            WalletHolderDc
+            GiftOnchainSalePayload
+            GiftOnchainOfferTx
+            GiftDepositPayload
+            OnrampProvider
+            OnrampAvailability
+            OnrampLimits
+            OnrampQuote
+            OnrampSession
             WalletStakingPrepared
         """,
     )

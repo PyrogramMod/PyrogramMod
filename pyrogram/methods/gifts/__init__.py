@@ -19,11 +19,13 @@
 from .delete_gift import DeleteGift
 from .get_merged_resale_gifts import GetMergedResaleGifts
 from .get_unique_gift import GetUniqueGift
+from .onchain_gifts import OnchainGifts
 
 
 class Gifts(
     DeleteGift,
     GetMergedResaleGifts,
-    GetUniqueGift
+    GetUniqueGift,
+    OnchainGifts
 ):
     pass

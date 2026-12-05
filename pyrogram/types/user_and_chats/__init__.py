@@ -35,6 +35,7 @@ from .community_participant_chats import CommunityParticipantChats
 from .community_peer_link_request import CommunityPeerLinkRequest
 from .community_peer_link_requests import CommunityPeerLinkRequests
 from .monoforum_dialog import MonoforumDialog
+from .no_paid_messages_token import NoPaidMessagesToken
 from .chat_privileges import ChatPrivileges
 from .chat_reactions import ChatReactions
 from .dialog import Dialog
@@ -57,6 +58,7 @@ __all__ = [
     "CommunityPeerLinkRequest",
     "CommunityPeerLinkRequests",
     "MonoforumDialog",
+    "NoPaidMessagesToken",
     "ShareTheme",
     "WebBrowserSettings",
     "Chat",

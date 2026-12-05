@@ -1,0 +1,64 @@
+#  Pyrogram - Telegram MTProto API Client Library for Python
+#  Copyright (C) 2017-present Dan <https://github.com/delivrance>
+#
+#  This file is part of Pyrogram.
+#
+#  Pyrogram is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Lesser General Public License as published
+#  by the Free Software Foundation, either version 3 of the License, or
+#  (at your option) any later version.
+#
+#  Pyrogram is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU Lesser General Public License for more details.
+#
+#  You should have received a copy of the GNU Lesser General Public License
+#  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
+
+from datetime import datetime
+from typing import Dict, List, Optional
+
+from pyrogram import raw, utils
+from ..object import Object
+
+
+class OnrampSession(Object):
+    """A session to pay a provider.
+
+    Parameters:
+        provider (``str``):
+            Identifier of the provider.
+
+        session_id (``str``):
+            Identifier of the session.
+
+        url (``str``):
+            URL to open to pay.
+
+        expires_date (:py:obj:`~datetime.datetime`):
+            When the session expires.
+    """
+
+    def __init__(
+        self, *,
+        provider: str,
+        session_id: str,
+        url: str,
+        expires_date: datetime
+    ):
+        super().__init__()
+
+        self.provider = provider
+        self.session_id = session_id
+        self.url = url
+        self.expires_date = expires_date
+
+    @staticmethod
+    def _parse(session: "raw.types.OnrampSession") -> "OnrampSession":
+        return OnrampSession(
+            provider=session.provider,
+            session_id=session.session_id,
+            url=session.url,
+            expires_date=utils.timestamp_to_datetime(session.expires_date)
+        )

@@ -20,9 +20,10 @@ from typing import List, Optional
 
 from pyrogram import raw
 from ..object import Object
+from ..update import Update
 
 
-class FeedSettings(Object):
+class FeedSettings(Object, Update):
     """Settings of the news feed.
 
     Parameters:

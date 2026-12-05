@@ -17,7 +17,9 @@
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
 from .copy_media_group import CopyMediaGroup
+from .rich_messages import RichMessages
 from .transcribe_audio import TranscribeAudio
+from .widget_messages import WidgetMessages, CallModels
 from .copy_message import CopyMessage
 from .delete_messages import DeleteMessages
 from .download_media import DownloadMedia
@@ -139,5 +141,8 @@ class Messages(
     ReadMonoforumHistory,
     DeleteMonoforumHistory,
     TranscribeAudio,
+    WidgetMessages,
+    RichMessages,
+    CallModels,
 ):
     pass

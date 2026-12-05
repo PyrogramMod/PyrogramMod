@@ -17,6 +17,7 @@
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
 from .accept_terms_of_service import AcceptTermsOfService
+from .cancel_web_token_authorization import CancelWebTokenAuthorization
 from .check_password import CheckPassword
 from .connect import Connect
 from .disconnect import Disconnect
@@ -36,6 +37,7 @@ from .terminate import Terminate
 
 class Auth(
     AcceptTermsOfService,
+    CancelWebTokenAuthorization,
     CheckPassword,
     Connect,
     Disconnect,
