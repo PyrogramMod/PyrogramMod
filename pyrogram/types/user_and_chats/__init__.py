@@ -48,6 +48,10 @@ from .web_browser_settings import WebBrowserSettings
 from .user import User
 from .username import Username
 from .video_chat_ended import VideoChatEnded
+from .chat_owner_left import ChatOwnerLeft
+from .chat_owner_changed import ChatOwnerChanged
+from .paid_messages_waived import PaidMessagesWaived
+from .community_chat_joined import CommunityChatJoined
 from .video_chat_members_invited import VideoChatMembersInvited
 from .video_chat_scheduled import VideoChatScheduled
 from .video_chat_started import VideoChatStarted
@@ -77,6 +81,10 @@ __all__ = [
     "ChatAdminWithInviteLinks",
     "VideoChatStarted",
     "VideoChatEnded",
+    "ChatOwnerLeft",
+    "ChatOwnerChanged",
+    "PaidMessagesWaived",
+    "CommunityChatJoined",
     "VideoChatMembersInvited",
     "ChatMemberUpdated",
     "VideoChatScheduled",

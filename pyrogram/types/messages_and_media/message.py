@@ -309,6 +309,18 @@ class Message(Object, Update):
         video_chat_ended (:obj:`~pyrogram.types.VideoChatEnded`, *optional*):
             Service message: the voice chat has ended.
 
+        chat_owner_left (:obj:`~pyrogram.types.ChatOwnerLeft`, *optional*):
+            Service message: the owner of the chat left it.
+
+        chat_owner_changed (:obj:`~pyrogram.types.ChatOwnerChanged`, *optional*):
+            Service message: the ownership of the chat was transferred.
+
+        paid_messages_waived (:obj:`~pyrogram.types.PaidMessagesWaived`, *optional*):
+            Service message: paid messages were waived for the other user.
+
+        community_chat_joined (:obj:`~pyrogram.types.CommunityChatJoined`, *optional*):
+            Service message: a user joined the chat through a community.
+
         bot_invited_by (:obj:`~pyrogram.types.User`, *optional*):
             Service message: the bot was invited to this private chat by the given user (the bot's owner).
 
@@ -408,6 +420,10 @@ class Message(Object, Update):
             video_chat_started: "types.VideoChatStarted" = None,
             video_chat_ended: "types.VideoChatEnded" = None,
             video_chat_members_invited: "types.VideoChatMembersInvited" = None,
+            chat_owner_left: "types.ChatOwnerLeft" = None,
+            chat_owner_changed: "types.ChatOwnerChanged" = None,
+            paid_messages_waived: "types.PaidMessagesWaived" = None,
+            community_chat_joined: "types.CommunityChatJoined" = None,
             bot_invited_by: "types.User" = None,
             web_app_data: "types.WebAppData" = None,
             show_caption_above_media: bool = None,
@@ -523,6 +539,10 @@ class Message(Object, Update):
         self.video_chat_started = video_chat_started
         self.video_chat_ended = video_chat_ended
         self.video_chat_members_invited = video_chat_members_invited
+        self.chat_owner_left = chat_owner_left
+        self.chat_owner_changed = chat_owner_changed
+        self.paid_messages_waived = paid_messages_waived
+        self.community_chat_joined = community_chat_joined
         self.bot_invited_by = bot_invited_by
         self.web_app_data = web_app_data
         self.reactions = reactions
@@ -587,6 +607,10 @@ class Message(Object, Update):
             video_chat_members_invited = None
             web_app_data = None
             bot_invited_by = None
+            chat_owner_left = None
+            chat_owner_changed = None
+            paid_messages_waived = None
+            community_chat_joined = None
 
             service_type = None
 
@@ -641,9 +665,17 @@ class Message(Object, Update):
             elif isinstance(action, raw.types.MessageActionStarGiftUnique):
                 service_type = enums.MessageServiceType.STAR_GIFT_UNIQUE
             elif isinstance(action, raw.types.MessageActionNewCreatorPending):
+                chat_owner_left = types.ChatOwnerLeft._parse(client, action, users)
                 service_type = enums.MessageServiceType.NEW_CREATOR_PENDING
             elif isinstance(action, raw.types.MessageActionChangeCreator):
+                chat_owner_changed = types.ChatOwnerChanged._parse(client, action, users)
                 service_type = enums.MessageServiceType.CHANGE_CREATOR
+            elif isinstance(action, raw.types.MessageActionNoPaidMessagesTokenUsed):
+                paid_messages_waived = types.PaidMessagesWaived()
+                service_type = enums.MessageServiceType.PAID_MESSAGES_WAIVED
+            elif isinstance(action, raw.types.MessageActionChatJoinedViaCommunity):
+                community_chat_joined = types.CommunityChatJoined._parse(action)
+                service_type = enums.MessageServiceType.COMMUNITY_CHAT_JOINED
             elif isinstance(action, raw.types.MessageActionBotInvite):
                 bot_invited_by = types.User._parse(client, users.get(action.inviter_id))
                 service_type = enums.MessageServiceType.BOT_INVITE
@@ -671,6 +703,10 @@ class Message(Object, Update):
                 video_chat_started=video_chat_started,
                 video_chat_ended=video_chat_ended,
                 video_chat_members_invited=video_chat_members_invited,
+                chat_owner_left=chat_owner_left,
+                chat_owner_changed=chat_owner_changed,
+                paid_messages_waived=paid_messages_waived,
+                community_chat_joined=community_chat_joined,
                 bot_invited_by=bot_invited_by,
                 web_app_data=web_app_data,
                 client=client

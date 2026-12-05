@@ -86,3 +86,9 @@ class MessageServiceType(AutoName):
 
     BOT_INVITE = auto()
     "Bot invited to a private chat by its owner"
+
+    PAID_MESSAGES_WAIVED = auto()
+    "Paid messages waived for the other user"
+
+    COMMUNITY_CHAT_JOINED = auto()
+    "User joined the chat through a community"

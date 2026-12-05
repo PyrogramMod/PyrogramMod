@@ -672,6 +672,10 @@ def pyrogram_api():
             VideoChatScheduled
             VideoChatStarted
             VideoChatEnded
+            ChatOwnerLeft
+            ChatOwnerChanged
+            PaidMessagesWaived
+            CommunityChatJoined
             VideoChatMembersInvited
             WebAppData
             MessageReactions
