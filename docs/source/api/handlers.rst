@@ -41,6 +41,17 @@ Index
     - :class:`UserStatusHandler`
     - :class:`PollHandler`
     - :class:`DisconnectHandler`
+    - :class:`BotStarsSubscriptionHandler`
+    - :class:`ChatJoinRequestHandler`
+    - :class:`EditedEphemeralMessageHandler`
+    - :class:`EphemeralMessageHandler`
+    - :class:`FeedSettingsHandler`
+    - :class:`ForumTopicUpdatedHandler`
+    - :class:`GuardBotQueryHandler`
+    - :class:`SimBindStateHandler`
+    - :class:`TranscriptionHandler`
+    - :class:`WidgetDataHandler`
+    - :class:`WidgetQueryHandler`
     - :class:`RawUpdateHandler`
 
 -----
@@ -59,4 +70,15 @@ Details
 .. autoclass:: UserStatusHandler()
 .. autoclass:: PollHandler()
 .. autoclass:: DisconnectHandler()
+.. autoclass:: BotStarsSubscriptionHandler()
+.. autoclass:: ChatJoinRequestHandler()
+.. autoclass:: EditedEphemeralMessageHandler()
+.. autoclass:: EphemeralMessageHandler()
+.. autoclass:: FeedSettingsHandler()
+.. autoclass:: ForumTopicUpdatedHandler()
+.. autoclass:: GuardBotQueryHandler()
+.. autoclass:: SimBindStateHandler()
+.. autoclass:: TranscriptionHandler()
+.. autoclass:: WidgetDataHandler()
+.. autoclass:: WidgetQueryHandler()
 .. autoclass:: RawUpdateHandler()

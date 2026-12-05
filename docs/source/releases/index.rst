@@ -33,3 +33,4 @@ Release Notes
     v2.3.1
     v2.4.0
     v2.4.1
+    v2.5.0

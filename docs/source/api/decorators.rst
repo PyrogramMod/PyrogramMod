@@ -42,6 +42,16 @@ Index
     - :meth:`~Client.on_user_status`
     - :meth:`~Client.on_poll`
     - :meth:`~Client.on_disconnect`
+    - :meth:`~Client.on_bot_stars_subscription`
+    - :meth:`~Client.on_edited_ephemeral_message`
+    - :meth:`~Client.on_ephemeral_message`
+    - :meth:`~Client.on_feed_settings`
+    - :meth:`~Client.on_forum_topic_updated`
+    - :meth:`~Client.on_guard_bot_query`
+    - :meth:`~Client.on_sim_bind_state`
+    - :meth:`~Client.on_transcription`
+    - :meth:`~Client.on_widget_data`
+    - :meth:`~Client.on_widget_query`
     - :meth:`~Client.on_raw_update`
 
 -----
@@ -61,4 +71,14 @@ Details
 .. autodecorator:: pyrogram.Client.on_user_status()
 .. autodecorator:: pyrogram.Client.on_poll()
 .. autodecorator:: pyrogram.Client.on_disconnect()
+.. autodecorator:: pyrogram.Client.on_bot_stars_subscription()
+.. autodecorator:: pyrogram.Client.on_edited_ephemeral_message()
+.. autodecorator:: pyrogram.Client.on_ephemeral_message()
+.. autodecorator:: pyrogram.Client.on_feed_settings()
+.. autodecorator:: pyrogram.Client.on_forum_topic_updated()
+.. autodecorator:: pyrogram.Client.on_guard_bot_query()
+.. autodecorator:: pyrogram.Client.on_sim_bind_state()
+.. autodecorator:: pyrogram.Client.on_transcription()
+.. autodecorator:: pyrogram.Client.on_widget_data()
+.. autodecorator:: pyrogram.Client.on_widget_query()
 .. autodecorator:: pyrogram.Client.on_raw_update()

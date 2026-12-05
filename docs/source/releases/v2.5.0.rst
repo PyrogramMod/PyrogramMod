@@ -1,0 +1,96 @@
+PyrogramMod v2.5.0
+==================
+
+*Layer 237, Bot API 10.5, Ephemeral Messages, Rich Messages, Wallet, Feed and more*
+
+Layer Updates
+-------------
+
+Updated API schema through layers 229 -> 237. All new methods take plain parameters and return
+:mod:`pyrogram.types` objects, never raw types.
+
+Ephemeral Messages
+------------------
+
+Messages shown only to one member of a chat.
+
+- :meth:`~pyrogram.Client.send_ephemeral_message`
+- :meth:`~pyrogram.Client.edit_ephemeral_message`
+- :meth:`~pyrogram.Client.delete_ephemeral_message`
+- :meth:`~pyrogram.Client.get_welcome_messages`
+- :meth:`~pyrogram.Client.delete_welcome_message`
+- New type :obj:`~pyrogram.types.EphemeralMessage`, new handlers
+  :obj:`~pyrogram.handlers.EphemeralMessageHandler` and :obj:`~pyrogram.handlers.EditedEphemeralMessageHandler`
+  (decorators :meth:`~pyrogram.Client.on_ephemeral_message` and :meth:`~pyrogram.Client.on_edited_ephemeral_message`).
+- :obj:`~pyrogram.types.BotCommand` has the new ``is_ephemeral`` field.
+
+Rich Messages
+-------------
+
+- :meth:`~pyrogram.Client.send_rich_message`, :meth:`~pyrogram.Client.edit_rich_message`
+  and :meth:`~pyrogram.Client.send_rich_message_draft`, usable by bots too.
+- New type :obj:`~pyrogram.types.RichMessage`; :obj:`~pyrogram.types.Message` has the new ``rich_message`` field.
+
+Polls
+-----
+
+- :meth:`~pyrogram.Client.send_poll` accepts ``correct_option_ids``, ``allows_revoting``, ``shuffle_options``,
+  ``allow_adding_options``, ``hide_results_until_closes``, ``members_only`` and ``country_codes``;
+  :obj:`~pyrogram.types.Poll` and :obj:`~pyrogram.types.PollOption` expose the matching fields.
+- :meth:`~pyrogram.Client.add_poll_option`, :meth:`~pyrogram.Client.delete_poll_option` and
+  :meth:`~pyrogram.Client.get_poll_votes` (types :obj:`~pyrogram.types.PollVote`, :obj:`~pyrogram.types.PollVotes`).
+- :meth:`~pyrogram.Client.get_poll_stats` style statistics return :obj:`~pyrogram.types.PollStats` and
+  :obj:`~pyrogram.types.StatsGraph`.
+
+Members, Reactions and Profiles
+-------------------------------
+
+- :meth:`~pyrogram.Client.set_chat_member_tag`; :obj:`~pyrogram.types.ChatMember` has ``tag`` and
+  :obj:`~pyrogram.types.Message` has ``sender_tag``.
+- :meth:`~pyrogram.Client.delete_message_reaction` and :meth:`~pyrogram.Client.delete_all_message_reactions`.
+- :meth:`~pyrogram.Client.get_user_profile_audios`.
+- :meth:`~pyrogram.Client.set_chat_ai_style`.
+- :meth:`~pyrogram.Client.add_bot_username` and :meth:`~pyrogram.Client.remove_bot_username`.
+- :meth:`~pyrogram.Client.export_no_paid_messages_token` and :meth:`~pyrogram.Client.import_no_paid_messages_token`
+  (type :obj:`~pyrogram.types.NoPaidMessagesToken`).
+
+New Service Messages
+--------------------
+
+:obj:`~pyrogram.types.Message` exposes ``chat_owner_left`` (:obj:`~pyrogram.types.ChatOwnerLeft`),
+``chat_owner_changed`` (:obj:`~pyrogram.types.ChatOwnerChanged`), ``paid_messages_waived``
+(:obj:`~pyrogram.types.PaidMessagesWaived`) and ``community_chat_joined``
+(:obj:`~pyrogram.types.CommunityChatJoined`). :obj:`~pyrogram.enums.MessageServiceType` has the new members
+``PAID_MESSAGES_WAIVED`` and ``COMMUNITY_CHAT_JOINED``.
+
+Gifts and Wallet
+----------------
+
+- On-chain gifts: :meth:`~pyrogram.Client.buy_star_gift_onchain`, :meth:`~pyrogram.Client.cancel_star_gift_onchain_sale`,
+  :meth:`~pyrogram.Client.update_star_gift_onchain_price`, :meth:`~pyrogram.Client.send_star_gift_onchain_offer`,
+  :meth:`~pyrogram.Client.accept_star_gift_onchain_offer`, :meth:`~pyrogram.Client.cancel_star_gift_onchain_offer`,
+  :meth:`~pyrogram.Client.decline_star_gift_onchain_offer`, :meth:`~pyrogram.Client.deposit_star_gift`,
+  :meth:`~pyrogram.Client.withdraw_star_gift`, :meth:`~pyrogram.Client.display_star_gift`.
+- Wallet: staking (:meth:`~pyrogram.Client.get_staking_info`, :meth:`~pyrogram.Client.stake`,
+  :meth:`~pyrogram.Client.unstake`), :meth:`~pyrogram.Client.withdraw_stars_revenue_to_wallet`,
+  :meth:`~pyrogram.Client.get_wallet_backup_holder_dcs`, :meth:`~pyrogram.Client.get_ton_connect_next_event_id`.
+- On-ramp: :meth:`~pyrogram.Client.get_onramp_providers`, :meth:`~pyrogram.Client.get_onramp_availability`,
+  :meth:`~pyrogram.Client.get_onramp_base_currencies`, :meth:`~pyrogram.Client.get_onramp_limits`,
+  :meth:`~pyrogram.Client.get_onramp_quote`, :meth:`~pyrogram.Client.create_onramp_session` and
+  :meth:`~pyrogram.Client.get_currency_rates`.
+
+Feed, Authorization and Widgets
+-------------------------------
+
+- Feed: new feed methods and types (``FeedSettings``, ``FeedPage``, ``ForYouFeed``), with the
+  :meth:`~pyrogram.Client.on_feed_settings` decorator.
+- Authorization: SIM binding (:obj:`~pyrogram.types.SimBindState`, :meth:`~pyrogram.Client.on_sim_bind_state`) and
+  :meth:`~pyrogram.Client.cancel_web_token_authorization`.
+- Widgets: :meth:`~pyrogram.Client.get_widget_public_data`, :meth:`~pyrogram.Client.get_bot_widget_query_answer`,
+  :meth:`~pyrogram.Client.get_voip_models` and :meth:`~pyrogram.Client.get_transcription_models`.
+
+Documentation
+-------------
+
+- ``docs.json`` extended with descriptions of the new layers.
+- Installation now uses PyPI: ``pip3 install -U pyrogrammod``.
