@@ -179,6 +179,9 @@ class Message(Object, Update):
         story (:obj:`~pyrogram.types.Story`, *optional*):
             Message is a story, information about the story.
 
+        sender_tag (``str``, *optional*):
+            Tag of the sender in the chat.
+
         giveaway (:obj:`~pyrogram.types.Giveaway`, *optional*):
             Message is a giveaway, information about the giveaway.
 
@@ -370,6 +373,7 @@ class Message(Object, Update):
             game: "types.Game" = None,
             widget: "types.Widget" = None,
             story: "types.Story" = None,
+            sender_tag: str = None,
             giveaway: "types.Giveaway" = None,
             rich_message: "types.RichMessage" = None,
             video: "types.Video" = None,
@@ -475,6 +479,7 @@ class Message(Object, Update):
         self.alternative_videos = alternative_videos
         self.voice = voice
         self.story = story
+        self.sender_tag = sender_tag
         self.giveaway = giveaway
         self.rich_message = rich_message
         self.video_note = video_note
@@ -974,6 +979,7 @@ class Message(Object, Update):
                 game=game,
                 widget=widget,
                 story=story,
+                sender_tag=getattr(message, "from_rank", None),
                 giveaway=giveaway,
                 rich_message=rich_message,
                 video=video,

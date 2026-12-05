@@ -190,3 +190,75 @@ class RichMessages:
                     {i.id: i for i in r.users},
                     {i.id: i for i in r.chats}
                 )
+
+    async def send_rich_message_draft(
+        self: "pyrogram.Client",
+        chat_id: Union[int, str],
+        text: str,
+        parse_mode: "enums.ParseMode" = enums.ParseMode.HTML,
+        draft_id: int = None,
+        rtl: bool = None,
+        no_auto_link: bool = None,
+        can_stop: bool = None,
+        keep_on_stop: bool = None,
+        message_thread_id: int = None
+    ) -> int:
+        """Stream a partial rich message, e.g. an AI generated reply.
+
+        Call it again with the same *draft_id* and a longer *text* to update the draft.
+
+        .. include:: /_includes/usable-by/users-bots.rst
+
+        Parameters:
+            chat_id (``int`` | ``str``):
+                Unique identifier (int) or username (str) of the target chat.
+
+            text (``str``):
+                Text of the draft so far, written in HTML or Markdown.
+
+            parse_mode (:obj:`~pyrogram.enums.ParseMode`, *optional*):
+                :obj:`~pyrogram.enums.ParseMode.HTML` (default) or :obj:`~pyrogram.enums.ParseMode.MARKDOWN`.
+
+            draft_id (``int``, *optional*):
+                Identifier of the draft to update. A new draft is started if it is omitted.
+
+            rtl (``bool``, *optional*):
+                Pass True if the text is written right to left.
+
+            no_auto_link (``bool``, *optional*):
+                Pass True to not turn URLs into links automatically.
+
+            can_stop (``bool``, *optional*):
+                Pass True to let the user stop the generation.
+
+            keep_on_stop (``bool``, *optional*):
+                Pass True to keep the draft when the user stops the generation.
+
+            message_thread_id (``int``, *optional*):
+                Unique identifier of a message thread to which the draft belongs.
+
+        Returns:
+            ``int``: The identifier of the draft, to use as *draft_id* in the next call.
+
+        Example:
+            .. code-block:: python
+
+                draft = await app.send_rich_message_draft(chat_id, "# Thinking")
+                await app.send_rich_message_draft(chat_id, "# Thinking\\n\\nDone", draft_id=draft)
+        """
+        draft_id = draft_id or self.rnd_id()
+
+        await self.invoke(
+            raw.functions.messages.SetTyping(
+                peer=await self.resolve_peer(chat_id),
+                action=raw.types.InputSendMessageRichMessageDraftAction(
+                    random_id=draft_id,
+                    rich_message=_rich(text, parse_mode, rtl, no_auto_link),
+                    can_stop=can_stop,
+                    keep_on_stop=keep_on_stop
+                ),
+                top_msg_id=message_thread_id
+            )
+        )
+
+        return draft_id

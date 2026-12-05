@@ -67,6 +67,7 @@ from .report_not_spam import ReportNotSpam
 from .get_chat_share_theme import GetChatShareTheme
 from .get_share_theme_backdrops import GetShareThemeBackdrops
 from .set_chat_ai_style import SetChatAiStyle
+from .set_chat_member_tag import SetChatMemberTag
 from .set_chat_share_theme import SetChatShareTheme
 
 
@@ -122,6 +123,7 @@ class Chats(
     GetChatShareTheme,
     GetShareThemeBackdrops,
     SetChatAiStyle,
+    SetChatMemberTag,
     SetChatShareTheme,
 ):
     pass

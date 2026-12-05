@@ -41,6 +41,9 @@ class ChatMember(Object):
             Date when the user joined.
             Not available for the owner.
 
+        tag (``str``, *optional*):
+            Tag of the member, shown next to the name in the chat. For administrators and the owner see *custom_title*.
+
         custom_title (``str``, *optional*):
             A custom title that will be shown to all members instead of "Owner" or "Admin".
             Creator (owner) and administrators only. Can be None in case there's no custom title set.
@@ -80,6 +83,7 @@ class ChatMember(Object):
         user: "types.User" = None,
         chat: "types.Chat" = None,
         custom_title: str = None,
+        tag: str = None,
         until_date: datetime = None,
         joined_date: datetime = None,
         invited_by: "types.User" = None,
@@ -96,6 +100,7 @@ class ChatMember(Object):
         self.user = user
         self.chat = chat
         self.custom_title = custom_title
+        self.tag = tag
         self.until_date = until_date
         self.joined_date = joined_date
         self.invited_by = invited_by
@@ -108,6 +113,20 @@ class ChatMember(Object):
 
     @staticmethod
     def _parse(
+        client: "pyrogram.Client",
+        member: Union["raw.base.ChatParticipant", "raw.base.ChannelParticipant"],
+        users: Dict[int, "raw.base.User"],
+        chats: Dict[int, "raw.base.Chat"]
+    ) -> "ChatMember":
+        parsed = ChatMember._parse_member(client, member, users, chats)
+
+        if parsed is not None and parsed.custom_title is None:
+            parsed.tag = getattr(member, "rank", None)
+
+        return parsed
+
+    @staticmethod
+    def _parse_member(
         client: "pyrogram.Client",
         member: Union["raw.base.ChatParticipant", "raw.base.ChannelParticipant"],
         users: Dict[int, "raw.base.User"],

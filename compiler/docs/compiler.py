@@ -306,6 +306,7 @@ def pyrogram_api():
             delete_message_reaction
             delete_all_message_reactions
             send_rich_message
+            send_rich_message_draft
             edit_rich_message
             get_widget_public_data
             get_bot_widget_query_answer
@@ -494,6 +495,7 @@ def pyrogram_api():
             get_share_theme_backdrops
             set_chat_share_theme
             set_chat_ai_style
+            set_chat_member_tag
             get_chat_share_theme
             get_monoforum_dialogs
             get_monoforum_history
