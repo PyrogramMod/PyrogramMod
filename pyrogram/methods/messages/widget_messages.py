@@ -16,7 +16,7 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
-from typing import List, Optional, Union
+from typing import Optional, Union
 
 import pyrogram
 from pyrogram import raw, types
@@ -107,55 +107,3 @@ class WidgetMessages:
         )
 
         return r.result
-
-
-class CallModels:
-    async def get_voip_models(
-        self: "pyrogram.Client",
-        version: int = 0
-    ) -> List["types.VoipModel"]:
-        """Get the models used for calls.
-
-        .. include:: /_includes/usable-by/users.rst
-
-        Parameters:
-            version (``int``, *optional*):
-                Version of the models you already have.
-
-        Returns:
-            List of :obj:`~pyrogram.types.VoipModel`: The models.
-
-        Example:
-            .. code-block:: python
-
-                for model in await app.get_voip_models():
-                    print(model.version)
-        """
-        r = await self.invoke(raw.functions.messages.GetVoipModels(version=version))
-
-        return types.List(types.VoipModel._parse(self, m) for m in r)
-
-    async def get_transcription_models(
-        self: "pyrogram.Client",
-        version: int = 0
-    ) -> List["types.TranscriptionModel"]:
-        """Get the models used for transcriptions.
-
-        .. include:: /_includes/usable-by/users.rst
-
-        Parameters:
-            version (``int``, *optional*):
-                Version of the models you already have.
-
-        Returns:
-            List of :obj:`~pyrogram.types.TranscriptionModel`: The models.
-
-        Example:
-            .. code-block:: python
-
-                for model in await app.get_transcription_models():
-                    print(model.languages)
-        """
-        r = await self.invoke(raw.functions.messages.GetTranscriptionModels(version=version))
-
-        return types.List(types.TranscriptionModel._parse(self, m) for m in r)
