@@ -60,6 +60,11 @@ html_css_files = [
 html_logo = html_static_path[0] + "/img/pyrogram.png"
 html_favicon = html_static_path[0] + "/img/favicon.ico"
 html_theme_options = {
+    # Banner shown at the top of every page; plain HTML, set to "" to hide it.
+    "announcement": (
+        '&#128222; Recharge your VoIP credit with <a href="https://telegram.me/VoIPStoreBot?start=PYRO">@VoIPStoreBot</a>: '
+        '<b>10% off</b> with our link, and you support PyrogramMod.'
+    ),
     "navigation_with_keys": True,
     "footer_icons": [
         {
