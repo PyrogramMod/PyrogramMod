@@ -19,7 +19,7 @@
 from typing import Union
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class GetPollStats:
@@ -28,7 +28,7 @@ class GetPollStats:
         chat_id: Union[int, str],
         message_id: int,
         dark: bool = False
-    ) -> "raw.base.stats.PollStats":
+    ) -> "types.PollStats":
         """Get statistics for a poll message.
 
         .. include:: /_includes/usable-by/users-bots.rst
@@ -44,7 +44,7 @@ class GetPollStats:
                 Pass True to get graphs optimized for dark theme. Defaults to False.
 
         Returns:
-            :obj:`~pyrogram.raw.types.stats.PollStats`: The poll statistics.
+            :obj:`~pyrogram.types.PollStats`: The poll statistics.
 
         Example:
             .. code-block:: python
@@ -52,10 +52,12 @@ class GetPollStats:
                 stats = await app.get_poll_stats(chat_id, message_id)
         """
 
-        return await self.invoke(
+        r = await self.invoke(
             raw.functions.stats.GetPollStats(
                 peer=await self.resolve_peer(chat_id),
                 msg_id=message_id,
                 dark=dark or None
             )
         )
+
+        return types.PollStats._parse(r)

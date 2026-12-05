@@ -16,10 +16,10 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
-from typing import Union
+from typing import List, Union
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class GetMonoforumDialogs:
@@ -27,7 +27,7 @@ class GetMonoforumDialogs:
         self: "pyrogram.Client",
         channel_id: Union[int, str],
         limit: int = 0,
-    ) -> "raw.base.messages.SavedDialogs":
+    ) -> List["types.MonoforumDialog"]:
         """Get the list of per-sender sublists (dialogs) of a monoforum channel.
 
         .. include:: /_includes/usable-by/users.rst
@@ -40,7 +40,7 @@ class GetMonoforumDialogs:
                 Limits the number of dialogs to be retrieved. Defaults to 100.
 
         Returns:
-            :obj:`~pyrogram.raw.base.messages.SavedDialogs`: The raw dialogs list.
+            List of :obj:`~pyrogram.types.MonoforumDialog`: The dialogs.
 
         Example:
             .. code-block:: python
@@ -49,7 +49,7 @@ class GetMonoforumDialogs:
         """
         parent_peer = await self.resolve_peer(channel_id)
 
-        return await self.invoke(
+        r = await self.invoke(
             raw.functions.messages.GetSavedDialogs(
                 parent_peer=parent_peer,
                 offset_date=0,
@@ -58,4 +58,15 @@ class GetMonoforumDialogs:
                 limit=limit or 100,
                 hash=0
             )
+        )
+
+        if isinstance(r, raw.types.messages.SavedDialogsNotModified):
+            return types.List()
+
+        users = {u.id: u for u in r.users}
+        chats = {c.id: c for c in r.chats}
+        messages = {m.id: m for m in r.messages}
+
+        return types.List(
+            [await types.MonoforumDialog._parse(self, d, messages, users, chats) for d in r.dialogs]
         )

@@ -19,14 +19,14 @@
 from typing import Union
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class GetBotAccessSettings:
     async def get_bot_access_settings(
         self: "pyrogram.Client",
         bot: Union[int, str]
-    ) -> "raw.types.bots.AccessSettings":
+    ) -> "types.BotAccessSettings":
         """Get the access settings of a bot.
 
         .. include:: /_includes/usable-by/users.rst
@@ -36,7 +36,7 @@ class GetBotAccessSettings:
                 Unique identifier (int) or username (str) of the bot.
 
         Returns:
-            :obj:`~pyrogram.raw.types.bots.AccessSettings`: The bot access settings.
+            :obj:`~pyrogram.types.BotAccessSettings`: The bot access settings.
 
         Example:
             .. code-block:: python
@@ -49,8 +49,10 @@ class GetBotAccessSettings:
         if isinstance(peer, raw.types.InputPeerUser):
             peer = raw.types.InputUser(user_id=peer.user_id, access_hash=peer.access_hash)
 
-        return await self.invoke(
+        r = await self.invoke(
             raw.functions.bots.GetAccessSettings(
                 bot=peer
             )
         )
+
+        return types.BotAccessSettings._parse(self, r)

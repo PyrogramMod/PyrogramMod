@@ -574,6 +574,11 @@ def pyrogram_api():
             Chat
             ChatPreview
             ShareTheme
+            BotAccessSettings
+            CommunityParticipantChats
+            CommunityPeerLinkRequest
+            CommunityPeerLinkRequests
+            MonoforumDialog
             WebBrowserSettings
             ChatPhoto
             ChatMember
@@ -632,6 +637,9 @@ def pyrogram_api():
             Giveaway
             StarGift
             StarGiftUnique
+            ResaleGifts
+            PollStats
+            StatsGraph
             LinkPreviewOptions
             WebViewResult
             CallbackAnswer

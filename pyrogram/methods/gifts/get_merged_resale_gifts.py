@@ -19,7 +19,7 @@
 from typing import List, Optional
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class GetMergedResaleGifts:
@@ -34,9 +34,10 @@ class GetMergedResaleGifts:
         sort_descending: bool = None,
         stars_only: bool = None,
         ton_only: bool = None,
-        attributes: List["raw.base.StarGiftAttributeId"] = None,
-        attributes_hash: Optional[int] = None
-    ) -> "raw.types.payments.ResaleStarGifts":
+        model_ids: List[int] = None,
+        pattern_ids: List[int] = None,
+        backdrop_ids: List[int] = None
+    ) -> "types.ResaleGifts":
         """Get collectible gifts on sale for several gift types in one list.
 
         .. include:: /_includes/usable-by/users.rst
@@ -69,15 +70,17 @@ class GetMergedResaleGifts:
             ton_only (``bool``, *optional*):
                 Only gifts sold for TON.
 
-            attributes (List of :obj:`~pyrogram.raw.base.StarGiftAttributeId`, *optional*):
-                Raw attributes to filter by.
+            model_ids (List of ``int``, *optional*):
+                Only gifts with one of these models (document identifiers).
 
-            attributes_hash (``int``, *optional*):
-                Hash of the attribute list you already have.
+            pattern_ids (List of ``int``, *optional*):
+                Only gifts with one of these patterns (document identifiers).
+
+            backdrop_ids (List of ``int``, *optional*):
+                Only gifts with one of these backdrops.
 
         Returns:
-            :obj:`~pyrogram.raw.types.payments.ResaleStarGifts`: The raw gifts with ``next_offset``, chats and users.
-            No high-level resale type exists yet.
+            :obj:`~pyrogram.types.ResaleGifts`: The gifts with ``next_offset``.
 
         Example:
             .. code-block:: python
@@ -86,7 +89,13 @@ class GetMergedResaleGifts:
                 for gift in r.gifts:
                     print(gift.title, gift.num)
         """
-        return await self.invoke(
+        attributes = (
+            [raw.types.StarGiftAttributeIdModel(document_id=i) for i in model_ids or []]
+            + [raw.types.StarGiftAttributeIdPattern(document_id=i) for i in pattern_ids or []]
+            + [raw.types.StarGiftAttributeIdBackdrop(backdrop_id=i) for i in backdrop_ids or []]
+        )
+
+        r = await self.invoke(
             raw.functions.payments.GetResaleStarGiftsMerged(
                 gift_ids=gift_ids,
                 offset=offset,
@@ -97,7 +106,8 @@ class GetMergedResaleGifts:
                 sort_desc=sort_descending,
                 stars_only=stars_only,
                 ton_only=ton_only,
-                attributes=attributes,
-                attributes_hash=attributes_hash
+                attributes=attributes or None
             )
         )
+
+        return types.ResaleGifts._parse(self, r)

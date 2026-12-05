@@ -17,14 +17,14 @@
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class GetUniqueGift:
     async def get_unique_gift(
         self: "pyrogram.Client",
         slug: str
-    ) -> "raw.types.payments.UniqueStarGift":
+    ) -> "types.StarGiftUnique":
         """Get a unique (collectible) gift by its slug.
 
         .. include:: /_includes/usable-by/users.rst
@@ -34,13 +34,14 @@ class GetUniqueGift:
                 Slug of the gift, e.g. ``"PlushPepe-1"`` from ``t.me/nft/PlushPepe-1``.
 
         Returns:
-            :obj:`~pyrogram.raw.types.payments.UniqueStarGift`: The raw gift with its chats and users.
-            No high-level gift type exists yet.
+            :obj:`~pyrogram.types.StarGiftUnique`: The gift.
 
         Example:
             .. code-block:: python
 
-                r = await app.get_unique_gift("PlushPepe-1")
-                print(r.gift.title, r.gift.num)
+                gift = await app.get_unique_gift("PlushPepe-1")
+                print(gift.title, gift.num)
         """
-        return await self.invoke(raw.functions.payments.GetUniqueStarGift(slug=slug))
+        r = await self.invoke(raw.functions.payments.GetUniqueStarGift(slug=slug))
+
+        return types.StarGiftUnique._parse(self, r.gift)
