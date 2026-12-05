@@ -18,9 +18,14 @@
     </a>
 </p>
 
-# PyrogramMod <br>[![PyPI](https://img.shields.io/pypi/v/pyrogrammod.svg?logo=python&logoColor=%23959DA5&label=pypi&labelColor=%23282f37)](https://pypi.org/project/pyrogrammod/) [![Downloads](https://pepy.tech/badge/pyrogrammod)](https://pepy.tech/project/pyrogrammod)
+<h1 align="center">PyrogramMod</h1>
 
-> Elegant, modern and asynchronous Telegram MTProto API framework in Python for users and bots
+<p align="center">
+    <a href="https://pypi.org/project/pyrogrammod/"><img src="https://img.shields.io/pypi/v/pyrogrammod.svg?logo=python&logoColor=%23959DA5&label=pypi&labelColor=%23282f37" alt="PyPI"></a>
+    <a href="https://pepy.tech/project/pyrogrammod"><img src="https://pepy.tech/badge/pyrogrammod" alt="Downloads"></a>
+    <br>
+    <i>Elegant, modern and asynchronous Telegram MTProto API framework in Python for users and bots</i>
+</p>
 
 ``` python
 from pyrogram import Client, filters
@@ -67,14 +72,9 @@ uv pip install -U pyrogrammod tgcrypto
 ```
 
 [TgCrypto](https://github.com/pyrogram/tgcrypto) is optional but recommended: it makes encryption much faster.
-With plain pip it works the same:
-
-``` bash
-pip3 install -U pyrogrammod tgcrypto
-```
 
 Pre-releases (for example `2.5.0b1`) are not installed by default; to try them use
-`uv add --prerelease allow pyrogrammod` or `pip3 install -U --pre pyrogrammod`.
+`uv add --prerelease allow pyrogrammod`.
 
 ### Resources
 
