@@ -19,19 +19,19 @@
 from typing import Optional
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class Staking:
     async def get_staking_info(
         self: "pyrogram.Client"
-    ) -> "raw.types.WalletStakingInfo":
+    ) -> "types.WalletStakingInfo":
         """Get the TON staking state of your Telegram wallet.
 
         .. include:: /_includes/usable-by/users.rst
 
         Returns:
-            :obj:`~pyrogram.raw.types.WalletStakingInfo`: The raw state: APR, staked, available and pending amounts.
+            :obj:`~pyrogram.types.WalletStakingInfo`: APR, staked, available and pending amounts.
 
         Example:
             .. code-block:: python
@@ -39,12 +39,14 @@ class Staking:
                 info = await app.get_staking_info()
                 print(info.apr, info.staked)
         """
-        return await self.invoke(raw.functions.wallet.GetStakingInfo())
+        r = await self.invoke(raw.functions.wallet.GetStakingInfo())
+
+        return types.WalletStakingInfo._parse(r)
 
     async def stake(
         self: "pyrogram.Client",
         amount: Optional[int] = None
-    ) -> "raw.types.WalletStakingPrepared":
+    ) -> "types.WalletStakingPrepared":
         """Prepare a TON staking deposit.
 
         Telegram only prepares the transfer: sign and send it with your wallet.
@@ -56,21 +58,23 @@ class Staking:
                 Amount in nanotons. Pass None to stake the whole balance.
 
         Returns:
-            :obj:`~pyrogram.raw.types.WalletStakingPrepared`: The raw transfer (destination, value and body).
+            :obj:`~pyrogram.types.WalletStakingPrepared`: The transfer (destination, value and body).
 
         Example:
             .. code-block:: python
 
                 tx = await app.stake(1_000_000_000)
         """
-        return await self.invoke(
+        r = await self.invoke(
             raw.functions.wallet.Stake(amount=amount or 0, stake_all=amount is None)
         )
+
+        return types.WalletStakingPrepared._parse(r)
 
     async def unstake(
         self: "pyrogram.Client",
         amount: Optional[int] = None
-    ) -> "raw.types.WalletStakingPrepared":
+    ) -> "types.WalletStakingPrepared":
         """Prepare a TON staking withdrawal.
 
         Telegram only prepares the transfer: sign and send it with your wallet.
@@ -82,13 +86,15 @@ class Staking:
                 Amount in nanotons. Pass None to withdraw everything.
 
         Returns:
-            :obj:`~pyrogram.raw.types.WalletStakingPrepared`: The raw transfer (destination, value and body).
+            :obj:`~pyrogram.types.WalletStakingPrepared`: The transfer (destination, value and body).
 
         Example:
             .. code-block:: python
 
                 tx = await app.unstake()
         """
-        return await self.invoke(
+        r = await self.invoke(
             raw.functions.wallet.Unstake(amount=amount or 0, withdraw_all=amount is None)
         )
+
+        return types.WalletStakingPrepared._parse(r)

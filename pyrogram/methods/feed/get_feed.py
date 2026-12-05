@@ -16,10 +16,10 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
-from typing import Optional
+from typing import List, Optional
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types, utils
 
 
 class GetFeed:
@@ -27,13 +27,14 @@ class GetFeed:
         self: "pyrogram.Client",
         filter_id: int = 0,
         limit: int = 20,
-        offset_position: "raw.types.FeedPosition" = None,
+        offset_position: "types.FeedPosition" = None,
         add_offset: int = 0,
-        max_position: "raw.types.FeedPosition" = None,
-        min_position: "raw.types.FeedPosition" = None,
+        max_position: "types.FeedPosition" = None,
+        min_position: "types.FeedPosition" = None,
         offset_to_max_read: bool = None,
-        hash: int = 0
-    ) -> "raw.base.feed.FeedMessages":
+        exclude_archive: bool = None,
+        source_filter_ids: List[int] = None
+    ) -> "types.FeedPage":
         """Get posts of the news feed.
 
         .. include:: /_includes/usable-by/users.rst
@@ -45,52 +46,63 @@ class GetFeed:
             limit (``int``, *optional*):
                 Maximum number of posts to return.
 
-            offset_position (:obj:`~pyrogram.raw.types.FeedPosition`, *optional*):
-                Position to start from, e.g. ``min_position`` of the previous result.
+            offset_position (:obj:`~pyrogram.types.FeedPosition`, *optional*):
+                Position to start from, e.g. ``min_position`` of the previous page.
 
             add_offset (``int``, *optional*):
                 Extra offset from *offset_position*.
 
-            max_position (:obj:`~pyrogram.raw.types.FeedPosition`, *optional*):
+            max_position (:obj:`~pyrogram.types.FeedPosition`, *optional*):
                 Return only posts older than this position.
 
-            min_position (:obj:`~pyrogram.raw.types.FeedPosition`, *optional*):
+            min_position (:obj:`~pyrogram.types.FeedPosition`, *optional*):
                 Return only posts newer than this position.
 
             offset_to_max_read (``bool``, *optional*):
                 Start from the last read post.
 
-            hash (``int``, *optional*):
-                Hash of the result you already have.
+            exclude_archive (``bool``, *optional*):
+                Leave archived chats out of the sources.
+
+            source_filter_ids (List of ``int``, *optional*):
+                Identifiers of the chat folders used as sources.
 
         Returns:
-            :obj:`~pyrogram.raw.base.feed.FeedMessages`: The raw posts with their positions, chats and users.
+            :obj:`~pyrogram.types.FeedPage`: The posts with their positions.
 
         Example:
             .. code-block:: python
 
-                r = await app.get_feed(limit=10)
-                for m in r.messages:
+                page = await app.get_feed(limit=10)
+                for m in page.messages:
                     print(m.id)
         """
-        return await self.invoke(
+        position = lambda p: p._to_raw() if p else None
+
+        r = await self.invoke(
             raw.functions.feed.GetFeed(
                 filter_id=filter_id,
                 add_offset=add_offset,
                 limit=limit,
-                hash=hash,
+                hash=0,
                 offset_to_max_read=offset_to_max_read,
-                offset_position=offset_position,
-                max_position=max_position,
-                min_position=min_position
+                settings=raw.types.FeedSourcesSettings(
+                    exclude_archive=exclude_archive,
+                    filter_ids=source_filter_ids
+                ) if exclude_archive or source_filter_ids else None,
+                offset_position=position(offset_position),
+                max_position=position(max_position),
+                min_position=position(min_position)
             )
         )
+
+        return await types.FeedPage._parse(self, r)
 
     async def get_for_you_feed(
         self: "pyrogram.Client",
         limit: int = 20,
         query: Optional[str] = None
-    ) -> "raw.types.feed.ForYouFeed":
+    ) -> "types.ForYouFeed":
         """Get the recommended "For You" feed.
 
         .. include:: /_includes/usable-by/users.rst
@@ -103,21 +115,23 @@ class GetFeed:
                 Text to search for.
 
         Returns:
-            :obj:`~pyrogram.raw.types.feed.ForYouFeed`: The raw feed items, chats, users and ``recommendation_id``.
+            :obj:`~pyrogram.types.ForYouFeed`: The recommended posts.
 
         Example:
             .. code-block:: python
 
-                r = await app.get_for_you_feed()
-                print(len(r.items))
+                feed = await app.get_for_you_feed()
+                print(len(feed.messages))
         """
-        return await self.invoke(
+        r = await self.invoke(
             raw.functions.feed.GetForYou(limit=limit, query=query)
         )
 
+        return await types.ForYouFeed._parse(self, r)
+
     async def read_feed(
         self: "pyrogram.Client",
-        max_position: "raw.types.FeedPosition",
+        max_position: "types.FeedPosition",
         filter_id: int = 0
     ) -> bool:
         """Mark the news feed as read up to a position.
@@ -125,7 +139,7 @@ class GetFeed:
         .. include:: /_includes/usable-by/users.rst
 
         Parameters:
-            max_position (:obj:`~pyrogram.raw.types.FeedPosition`):
+            max_position (:obj:`~pyrogram.types.FeedPosition`):
                 Last read position, e.g. ``max_position`` of :meth:`~pyrogram.Client.get_feed`.
 
             filter_id (``int``, *optional*):
@@ -137,11 +151,11 @@ class GetFeed:
         Example:
             .. code-block:: python
 
-                r = await app.get_feed()
-                await app.read_feed(r.max_position)
+                page = await app.get_feed()
+                await app.read_feed(page.max_position)
         """
         await self.invoke(
-            raw.functions.feed.ReadFeed(filter_id=filter_id, max_position=max_position)
+            raw.functions.feed.ReadFeed(filter_id=filter_id, max_position=max_position._to_raw())
         )
 
         return True

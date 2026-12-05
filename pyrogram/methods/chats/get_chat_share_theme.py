@@ -19,14 +19,14 @@
 from typing import Union
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class GetChatShareTheme:
     async def get_chat_share_theme(
         self: "pyrogram.Client",
         chat_id: Union[int, str]
-    ) -> "raw.base.ShareTheme":
+    ) -> "types.ShareTheme":
         """Get the theme shown on the link-sharing screen of a chat.
 
         .. include:: /_includes/usable-by/users.rst
@@ -36,15 +36,17 @@ class GetChatShareTheme:
                 Unique identifier (int) or username (str) of the target chat.
 
         Returns:
-            :obj:`~pyrogram.raw.base.ShareTheme`: The raw theme: default, emoji backdrop or gift.
+            :obj:`~pyrogram.types.ShareTheme`: The theme: default, emoji backdrop or gift.
 
         Example:
             .. code-block:: python
 
                 theme = await app.get_chat_share_theme(chat_id)
         """
-        return await self.invoke(
+        r = await self.invoke(
             raw.functions.messages.GetShareTheme(
                 peer=await self.resolve_peer(chat_id)
             )
         )
+
+        return await types.ShareTheme._parse(self, r)

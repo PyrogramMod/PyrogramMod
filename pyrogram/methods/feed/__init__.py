@@ -18,12 +18,14 @@
 
 from .feed_interests import FeedInterests
 from .feed_posts import FeedPosts
+from .feed_settings import FeedSettings
 from .get_feed import GetFeed
 
 
 class Feed(
     FeedInterests,
     FeedPosts,
+    FeedSettings,
     GetFeed
 ):
     pass

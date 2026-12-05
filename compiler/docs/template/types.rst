@@ -127,6 +127,19 @@ Authorization
 
     {authorization}
 
+Feed
+----
+
+.. autosummary::
+    :nosignatures:
+
+    {feed}
+
+.. toctree::
+    :hidden:
+
+    {feed}
+
 Payments
 --------
 

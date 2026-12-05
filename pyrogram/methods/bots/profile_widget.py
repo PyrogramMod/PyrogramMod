@@ -19,7 +19,7 @@
 from typing import Optional, Union
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class ProfileWidget:
@@ -89,7 +89,7 @@ class ProfileWidget:
         self: "pyrogram.Client",
         bot_id: Union[int, str],
         hash: int = 0
-    ) -> "raw.base.messages.WidgetPublicData":
+    ) -> Optional["types.WidgetPublicData"]:
         """Get the shared state of the widget on a bot's profile.
 
         .. include:: /_includes/usable-by/users.rst
@@ -102,7 +102,7 @@ class ProfileWidget:
                 Hash of the state you already have; Telegram answers "not modified" if it is unchanged.
 
         Returns:
-            :obj:`~pyrogram.raw.base.messages.WidgetPublicData`: The raw state with its hash and period.
+            :obj:`~pyrogram.types.WidgetPublicData`: The state with its hash and period, or None if it is not modified.
 
         Example:
             .. code-block:: python
@@ -110,18 +110,23 @@ class ProfileWidget:
                 r = await app.get_profile_widget_public_data("@mybot")
                 print(r.data)
         """
-        return await self.invoke(
+        r = await self.invoke(
             raw.functions.bots.GetProfileWidgetPublicData(
                 bot=await self.resolve_peer(bot_id),
                 hash=hash
             )
         )
 
+        if isinstance(r, raw.types.messages.WidgetPublicDataNotModified):
+            return None
+
+        return types.WidgetPublicData._parse(r)
+
     async def get_profile_widget_query_answer(
         self: "pyrogram.Client",
         bot_id: Union[int, str],
         data: Union[str, bytes],
-        query_type: "raw.base.WidgetQueryType" = None
+        with_wallet: bool = None
     ) -> Optional[str]:
         """Send a query to the widget on a bot's profile and wait for the bot's answer.
 
@@ -134,8 +139,8 @@ class ProfileWidget:
             data (``str`` | ``bytes``):
                 Data sent to the bot (1-64 bytes).
 
-            query_type (:obj:`~pyrogram.raw.base.WidgetQueryType`, *optional*):
-                Raw query type. Defaults to a plain data query.
+            with_wallet (``bool``, *optional*):
+                Pass True to let the widget use the wallet of the user.
 
         Returns:
             ``str``: The answer of the bot, or None if it answered nothing.
@@ -148,7 +153,7 @@ class ProfileWidget:
         r = await self.invoke(
             raw.functions.bots.GetProfileWidgetQueryAnswer(
                 bot=await self.resolve_peer(bot_id),
-                query_type=query_type or raw.types.WidgetQueryTypeData(),
+                query_type=raw.types.WidgetQueryTypeData(with_wallet=with_wallet),
                 data=data.encode() if isinstance(data, str) else data
             )
         )

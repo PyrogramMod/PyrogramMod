@@ -43,6 +43,7 @@ from .reply_keyboard_remove import ReplyKeyboardRemove
 from .sent_web_app_message import SentWebAppMessage
 from .share_theme_backdrop import ShareThemeBackdrop
 from .web_app_info import WebAppInfo
+from .widget_public_data import WidgetPublicData
 from .widget_query import WidgetQuery
 
 __all__ = [
@@ -73,5 +74,6 @@ __all__ = [
     "MenuButtonWebApp",
     "MenuButtonDefault",
     "SentWebAppMessage",
+    "WidgetPublicData",
     "WidgetQuery",
 ]

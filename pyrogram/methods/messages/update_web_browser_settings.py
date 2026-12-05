@@ -19,7 +19,7 @@
 from typing import Optional
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class UpdateWebBrowserSettings:
@@ -27,7 +27,7 @@ class UpdateWebBrowserSettings:
         self: "pyrogram.Client",
         open_external_browser: Optional[bool] = None,
         display_close_button: Optional[bool] = None
-    ) -> "raw.base.WebBrowserSettings":
+    ) -> "types.WebBrowserSettings":
         """Update the in-app web browser settings.
 
         .. include:: /_includes/usable-by/users.rst
@@ -40,7 +40,7 @@ class UpdateWebBrowserSettings:
                 Pass True to show the close button in the in-app browser.
 
         Returns:
-            :obj:`~pyrogram.raw.types.WebBrowserSettings`: Updated settings.
+            :obj:`~pyrogram.types.WebBrowserSettings`: Updated settings.
 
         Example:
             .. code-block:: python
@@ -48,9 +48,11 @@ class UpdateWebBrowserSettings:
                 await app.update_web_browser_settings(open_external_browser=True)
         """
 
-        return await self.invoke(
+        r = await self.invoke(
             raw.functions.account.UpdateWebBrowserSettings(
                 open_external_browser=open_external_browser,
                 display_close_button=display_close_button
             )
         )
+
+        return types.WebBrowserSettings._parse(r)

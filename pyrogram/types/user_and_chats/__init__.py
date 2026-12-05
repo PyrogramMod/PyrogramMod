@@ -37,6 +37,8 @@ from .emoji_status import EmojiStatus
 from .invite_link_importer import InviteLinkImporter
 from .restriction import Restriction
 from .peer_color import PeerColor
+from .share_theme import ShareTheme
+from .web_browser_settings import WebBrowserSettings
 from .user import User
 from .username import Username
 from .video_chat_ended import VideoChatEnded
@@ -45,6 +47,8 @@ from .video_chat_scheduled import VideoChatScheduled
 from .video_chat_started import VideoChatStarted
 
 __all__ = [
+    "ShareTheme",
+    "WebBrowserSettings",
     "Chat",
     "ChatMember",
     "ChatPermissions",

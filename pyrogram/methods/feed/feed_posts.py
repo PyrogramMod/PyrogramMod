@@ -16,7 +16,7 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
-from typing import List, Union
+from typing import Optional, Union
 
 import pyrogram
 from pyrogram import raw
@@ -79,19 +79,73 @@ class FeedPosts:
             raw.functions.feed.DislikePost(peer=await self.resolve_peer(chat_id), msg_id=message_id)
         )
 
-    async def report_feed_events(
+    async def report_feed_event(
         self: "pyrogram.Client",
-        events: List["raw.types.InputFeedEvent"]
+        chat_id: Union[int, str],
+        message_id: int,
+        action: str,
+        surface: str,
+        recommendation_id: Optional[int] = None,
+        recommendation_rank: Optional[int] = None,
+        recommendation_role: Optional[str] = None,
+        kind: Optional[str] = None,
+        duration_ms: Optional[int] = None,
+        event_time: Optional[int] = None
     ) -> bool:
-        """Send feed events (views, clicks and so on) to Telegram.
+        """Send a feed event (view, click and so on) to Telegram.
 
         .. include:: /_includes/usable-by/users.rst
 
         Parameters:
-            events (List of :obj:`~pyrogram.raw.types.InputFeedEvent`):
-                Raw events to send.
+            chat_id (``int`` | ``str``):
+                Unique identifier (int) or username (str) of the channel of the post.
+
+            message_id (``int``):
+                Identifier of the post.
+
+            action (``str``):
+                What happened, e.g. ``"view"``.
+
+            surface (``str``):
+                Where it happened, e.g. ``"for_you"``.
+
+            recommendation_id (``int``, *optional*):
+                ``recommendation_id`` of :obj:`~pyrogram.types.ForYouFeed`.
+
+            recommendation_rank (``int``, *optional*):
+                Position of the post in the recommendation.
+
+            recommendation_role (``str``, *optional*):
+                Role of the post in the recommendation.
+
+            kind (``str``, *optional*):
+                Kind of the event.
+
+            duration_ms (``int``, *optional*):
+                Duration of the event in milliseconds.
+
+            event_time (``int``, *optional*):
+                Unix time of the event.
 
         Returns:
             ``bool``: True on success.
         """
-        return await self.invoke(raw.functions.messages.ReportFeedEvents(events=events))
+        return await self.invoke(
+            raw.functions.messages.ReportFeedEvents(
+                events=[
+                    raw.types.InputFeedEvent(
+                        peer=await self.resolve_peer(chat_id),
+                        msg_id=message_id,
+                        action=action,
+                        surface=surface,
+                        recommendation_id=recommendation_id,
+                        recommendation_rank=recommendation_rank,
+                        recommendation_role=recommendation_role,
+                        kind=kind,
+                        duration_ms=duration_ms,
+                        event_time=event_time,
+                        random_id=self.rnd_id()
+                    )
+                ]
+            )
+        )

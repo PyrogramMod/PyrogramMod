@@ -482,9 +482,14 @@ def pyrogram_api():
             read_feed
             like_post
             dislike_post
-            report_feed_events
+            report_feed_event
             get_feed_interest_categories
             set_feed_interest_categories
+            get_feed_settings
+            set_for_you_feed_settings
+            set_feed_selected_tab
+            set_feed_channel_hidden
+            get_hidden_feed_channels
         """,
         wallet="""
         Wallet
@@ -511,6 +516,12 @@ def pyrogram_api():
             send_recovery_code
             recover_password
             accept_terms_of_service
+            get_sim_bind_state
+            request_sim_bind
+            confirm_sim_bind
+            request_sim_bind_outbound
+            confirm_sim_bind_outbound
+            report_sim_state
             log_out
         """,
         advanced="""
@@ -562,6 +573,8 @@ def pyrogram_api():
             User
             Chat
             ChatPreview
+            ShareTheme
+            WebBrowserSettings
             ChatPhoto
             ChatMember
             ChatPermissions
@@ -638,6 +651,7 @@ def pyrogram_api():
             CallbackGame
             WebAppInfo
             ShareThemeBackdrop
+            WidgetPublicData
             MenuButton
             MenuButtonCommands
             MenuButtonWebApp
@@ -700,11 +714,22 @@ def pyrogram_api():
         authorization="""
         Authorization
             SentCode
+            SimBindChallenge
             TermsOfService
+        """,
+        feed="""
+        Feed
+            FeedInterestCategory
+            FeedPage
+            FeedPosition
+            FeedSettings
+            ForYouFeed
         """,
         payments="""
         Payments
             BotStarsSubscription
+            WalletStakingInfo
+            WalletStakingPrepared
         """,
     )
 

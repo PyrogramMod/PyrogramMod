@@ -19,33 +19,29 @@
 from typing import List
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class FeedInterests:
     async def get_feed_interest_categories(
-        self: "pyrogram.Client",
-        hash: int = 0
-    ) -> "raw.base.feed.InterestCategories":
+        self: "pyrogram.Client"
+    ) -> List["types.FeedInterestCategory"]:
         """Get the interest categories of the feed and the ones you selected.
 
         .. include:: /_includes/usable-by/users.rst
 
-        Parameters:
-            hash (``int``, *optional*):
-                Hash of the list you already have.
-
         Returns:
-            :obj:`~pyrogram.raw.base.feed.InterestCategories`: The raw categories and the selected ids.
+            List of :obj:`~pyrogram.types.FeedInterestCategory`: The categories, with the chosen ones marked.
 
         Example:
             .. code-block:: python
 
-                r = await app.get_feed_interest_categories()
-                for c in r.categories:
-                    print(c.id, c.title)
+                for c in await app.get_feed_interest_categories():
+                    print(c.id, c.title, c.is_selected)
         """
-        return await self.invoke(raw.functions.feed.GetInterestCategories(hash=hash))
+        r = await self.invoke(raw.functions.feed.GetInterestCategories(hash=0))
+
+        return types.FeedInterestCategory._parse(r)
 
     async def set_feed_interest_categories(
         self: "pyrogram.Client",

@@ -17,19 +17,19 @@
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 
 
 class DeleteWebBrowserExceptions:
     async def delete_web_browser_exceptions(
         self: "pyrogram.Client"
-    ) -> "raw.base.WebBrowserSettings":
+    ) -> "types.WebBrowserSettings":
         """Delete all in-app web browser domain exceptions.
 
         .. include:: /_includes/usable-by/users.rst
 
         Returns:
-            :obj:`~pyrogram.raw.types.WebBrowserSettings`: Updated settings with empty exceptions.
+            :obj:`~pyrogram.types.WebBrowserSettings`: Updated settings with empty exceptions.
 
         Example:
             .. code-block:: python
@@ -37,6 +37,8 @@ class DeleteWebBrowserExceptions:
                 settings = await app.delete_web_browser_exceptions()
         """
 
-        return await self.invoke(
+        r = await self.invoke(
             raw.functions.account.DeleteWebBrowserSettingsExceptions()
         )
+
+        return types.WebBrowserSettings._parse(r)

@@ -27,6 +27,7 @@ from .recover_password import RecoverPassword
 from .resend_code import ResendCode
 from .send_code import SendCode
 from .send_recovery_code import SendRecoveryCode
+from .sim_bind import SimBind
 from .sign_in import SignIn
 from .sign_in_bot import SignInBot
 from .sign_up import SignUp
@@ -48,6 +49,7 @@ class Auth(
     SignIn,
     SignInBot,
     SignUp,
+    SimBind,
     Terminate
 ):
     pass

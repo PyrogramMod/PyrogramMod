@@ -17,5 +17,7 @@
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
 from .bot_stars_subscription import BotStarsSubscription
+from .wallet_staking_info import WalletStakingInfo
+from .wallet_staking_prepared import WalletStakingPrepared
 
-__all__ = ["BotStarsSubscription"]
+__all__ = ["BotStarsSubscription", "WalletStakingInfo", "WalletStakingPrepared"]
