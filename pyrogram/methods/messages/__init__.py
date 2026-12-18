@@ -41,6 +41,7 @@ from .get_chat_history_count import GetChatHistoryCount
 from .get_custom_emoji_stickers import GetCustomEmojiStickers
 from .get_discussion_message import GetDiscussionMessage
 from .get_discussion_replies import GetDiscussionReplies
+from .get_map_index import Maps
 from .get_discussion_replies_count import GetDiscussionRepliesCount
 from .get_media_group import GetMediaGroup
 from .get_messages import GetMessages
@@ -130,6 +131,7 @@ class Messages(
     GetDiscussionMessage,
     SendReaction,
     GetDiscussionReplies,
+    Maps,
     GetDiscussionRepliesCount,
     StreamMedia,
     GetCustomEmojiStickers,

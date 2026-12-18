@@ -3042,6 +3042,7 @@ messages.getShareTheme#761b1c73 peer:InputPeer = ShareTheme;
 messages.getStatsURL#812c2ae6 flags:# dark:flags.0?true peer:InputPeer params:string = StatsURL;
 messages.getAllChats#875f74be except_ids:Vector<long> = messages.Chats;
 messages.getMapIndex#b6a54610 version:int = MapIndex;
+messages.getMapPacks#e05bab8a version:int roots:Vector<long> = Vector<Document>;
 messages.setWebViewResult#e41cd11d query_id:long result:InputBotInlineResult = Bool;
 
 updates.getState#edd4882a = updates.State;

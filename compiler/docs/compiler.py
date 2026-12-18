@@ -299,6 +299,8 @@ def pyrogram_api():
             stream_media
             get_discussion_message
             get_discussion_replies
+            get_map_index
+            get_map_packs
             get_discussion_replies_count
             get_custom_emoji_stickers
             get_poll_stats
@@ -681,6 +683,7 @@ def pyrogram_api():
             TranscriptionTimestamp
             VideoNoteEvent
             VideoNoteRect
+            MapIndex
             WebPage
             Poll
             PollOption

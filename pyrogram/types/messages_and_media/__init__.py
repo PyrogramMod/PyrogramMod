@@ -62,6 +62,7 @@ from .transcribed_audio import TranscribedAudio
 from .transcription_update import TranscriptionUpdate
 from .transcription_timestamp import TranscriptionTimestamp
 from .video_note_event import VideoNoteEvent, VideoNoteRect
+from .map_index import MapIndex
 
 __all__ = [
     "Animation", "Audio", "Contact", "Document", "Game", "Location", "Message", "MessageEntity", "Photo", "Thumbnail",
@@ -69,5 +70,5 @@ __all__ = [
     "WebPage", "LinkPreviewOptions", "Dice", "Reaction", "WebAppData", "MessageReactions", "Story", "Giveaway", "AlternativeVideo",
     "StarGift", "StarGiftUnique", "PollStats", "PollVote", "PollVotes", "ResaleGifts", "RichMessage", "EphemeralMessage", "StatsGraph", "TranscriptionModel", "VoipModel",
     "WebViewResult", "CallbackAnswer", "Widget",
-    "WidgetDataUpdate", "TranscribedAudio", "TranscriptionUpdate", "TranscriptionTimestamp", "VideoNoteEvent", "VideoNoteRect",
+    "WidgetDataUpdate", "TranscribedAudio", "TranscriptionUpdate", "TranscriptionTimestamp", "VideoNoteEvent", "VideoNoteRect", "MapIndex",
 ]
