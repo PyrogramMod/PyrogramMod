@@ -15,10 +15,10 @@
 #
 #  You should have received a copy of the GNU Lesser General Public License
 
-from typing import Optional
+from typing import List, Optional
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
 from ..object import Object
 
 
@@ -41,6 +41,9 @@ class TranscribedAudio(Object):
 
         trial_remains_until_date (``int``, *optional*):
             Unix time the trial period ends.
+
+        timestamps (List of :obj:`~pyrogram.types.TranscriptionTimestamp`, *optional*):
+            Start time of each word of *text*.
     """
 
     def __init__(
@@ -51,7 +54,8 @@ class TranscribedAudio(Object):
         text: str,
         is_pending: bool = False,
         trial_remains_num: Optional[int] = None,
-        trial_remains_until_date: Optional[int] = None
+        trial_remains_until_date: Optional[int] = None,
+        timestamps: Optional[List["types.TranscriptionTimestamp"]] = None
     ):
         super().__init__(client)
 
@@ -60,6 +64,7 @@ class TranscribedAudio(Object):
         self.is_pending = is_pending
         self.trial_remains_num = trial_remains_num
         self.trial_remains_until_date = trial_remains_until_date
+        self.timestamps = timestamps
 
     @staticmethod
     def _parse(client, r: "raw.types.messages.TranscribedAudio") -> "TranscribedAudio":
@@ -69,5 +74,6 @@ class TranscribedAudio(Object):
             is_pending=bool(r.pending),
             trial_remains_num=r.trial_remains_num,
             trial_remains_until_date=r.trial_remains_until_date,
+            timestamps=types.TranscriptionTimestamp._parse_list(r.timestamps),
             client=client
         )

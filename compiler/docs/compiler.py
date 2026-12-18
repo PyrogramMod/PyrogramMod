@@ -678,6 +678,9 @@ def pyrogram_api():
             WidgetDataUpdate
             TranscribedAudio
             TranscriptionUpdate
+            TranscriptionTimestamp
+            VideoNoteEvent
+            VideoNoteRect
             WebPage
             Poll
             PollOption

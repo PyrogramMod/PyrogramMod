@@ -34,6 +34,8 @@ class EditMessageText:
         entities: List["types.MessageEntity"] = None,
         disable_web_page_preview: bool = None,
         link_preview_options: "types.LinkPreviewOptions" = None,
+        transcribed: bool = None,
+        transcription_timestamps: List["types.TranscriptionTimestamp"] = None,
         reply_markup: "types.InlineKeyboardMarkup" = None,
     ) -> "types.Message":
         """Edit the text of messages.
@@ -64,6 +66,12 @@ class EditMessageText:
 
             link_preview_options (:obj:`~pyrogram.types.LinkPreviewOptions`, *optional*):
                 Link preview generation options. Overrides ``disable_web_page_preview`` if set.
+
+            transcribed (``bool``, *optional*):
+                Pass True if the new text is the transcription of the voice message or video message.
+
+            transcription_timestamps (List of :obj:`~pyrogram.types.TranscriptionTimestamp`, *optional*):
+                Start time of each word of the transcription.
 
             reply_markup (:obj:`~pyrogram.types.InlineKeyboardMarkup`, *optional*):
                 An InlineKeyboardMarkup object.
@@ -106,6 +114,9 @@ class EditMessageText:
                 id=message_id,
                 no_webpage=no_webpage,
                 invert_media=invert_media,
+                transcribed=transcribed,
+                transcription_timestamps=[t.write() for t in transcription_timestamps]
+                if transcription_timestamps else None,
                 reply_markup=await reply_markup.write(self) if reply_markup else None,
                 **await utils.parse_text_entities(self, text, parse_mode, entities)
             )

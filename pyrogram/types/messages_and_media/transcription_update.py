@@ -15,7 +15,7 @@
 #
 #  You should have received a copy of the GNU Lesser General Public License
 
-from typing import Optional
+from typing import List, Optional
 
 import pyrogram
 from pyrogram import raw, types, utils
@@ -41,6 +41,9 @@ class TranscriptionUpdate(Object, Update):
 
         message_id (``int``, *optional*):
             Identifier of the transcribed message. None for transcriptions of an uploaded file.
+
+        timestamps (List of :obj:`~pyrogram.types.TranscriptionTimestamp`, *optional*):
+            Start time of each word of *text*.
     """
 
     def __init__(
@@ -51,7 +54,8 @@ class TranscriptionUpdate(Object, Update):
         text: str,
         is_pending: bool = False,
         chat: "types.Chat" = None,
-        message_id: Optional[int] = None
+        message_id: Optional[int] = None,
+        timestamps: Optional[List["types.TranscriptionTimestamp"]] = None
     ):
         super().__init__(client)
 
@@ -60,6 +64,7 @@ class TranscriptionUpdate(Object, Update):
         self.is_pending = is_pending
         self.chat = chat
         self.message_id = message_id
+        self.timestamps = timestamps
 
     @staticmethod
     def _parse(client, update, users, chats) -> "TranscriptionUpdate":
@@ -71,5 +76,6 @@ class TranscriptionUpdate(Object, Update):
             is_pending=bool(update.pending),
             chat=utils.parse_peer_chat(client, update.peer, users, chats) if in_chat else None,
             message_id=update.msg_id if in_chat else None,
+            timestamps=types.TranscriptionTimestamp._parse_list(update.timestamps),
             client=client
         )

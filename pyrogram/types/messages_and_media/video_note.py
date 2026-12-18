@@ -54,6 +54,9 @@ class VideoNote(Object):
 
         thumbs (List of :obj:`~pyrogram.types.Thumbnail`, *optional*):
             Video thumbnails.
+
+        display_events (List of :obj:`~pyrogram.types.VideoNoteEvent`, *optional*):
+            Changes of shape and layout while the video plays, for example when it was recorded with both cameras.
     """
 
     def __init__(
@@ -67,7 +70,8 @@ class VideoNote(Object):
         thumbs: List["types.Thumbnail"] = None,
         mime_type: str = None,
         file_size: int = None,
-        date: datetime = None
+        date: datetime = None,
+        display_events: List["types.VideoNoteEvent"] = None
     ):
         super().__init__(client)
 
@@ -79,6 +83,7 @@ class VideoNote(Object):
         self.length = length
         self.duration = duration
         self.thumbs = thumbs
+        self.display_events = display_events
 
     @staticmethod
     def _parse(
@@ -104,5 +109,8 @@ class VideoNote(Object):
             mime_type=video_note.mime_type,
             date=utils.timestamp_to_datetime(video_note.date),
             thumbs=types.Thumbnail._parse(client, video_note),
+            display_events=[
+                types.VideoNoteEvent._parse(e) for e in video_attributes.display_metadata.events
+            ] if getattr(video_attributes, "display_metadata", None) else None,
             client=client
         )

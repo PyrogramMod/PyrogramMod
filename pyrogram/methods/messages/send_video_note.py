@@ -18,7 +18,7 @@
 
 import os
 from datetime import datetime
-from typing import Union, BinaryIO, Optional, Callable
+from typing import Union, BinaryIO, Optional, Callable, List
 
 import pyrogram
 from pyrogram import StopTransmission
@@ -37,6 +37,9 @@ class SendVideoNote:
         duration: int = 0,
         length: int = 1,
         thumb: Union[str, BinaryIO] = None,
+        display_events: List["types.VideoNoteEvent"] = None,
+        transcription: str = None,
+        transcription_timestamps: List["types.TranscriptionTimestamp"] = None,
         disable_notification: bool = None,
         reply_to_message_id: int = None,
         message_thread_id: int = None,
@@ -83,6 +86,15 @@ class SendVideoNote:
                 The thumbnail should be in JPEG format and less than 200 KB in size.
                 A thumbnail's width and height should not exceed 320 pixels.
                 Thumbnails can't be reused and can be only uploaded as a new file.
+
+            display_events (List of :obj:`~pyrogram.types.VideoNoteEvent`, *optional*):
+                Changes of shape and layout while the video plays, for example for a video recorded with both cameras.
+
+            transcription (``str``, *optional*):
+                Transcription of the video message, shown as its text.
+
+            transcription_timestamps (List of :obj:`~pyrogram.types.TranscriptionTimestamp`, *optional*):
+                Start time of each word of the transcription.
 
             disable_notification (``bool``, *optional*):
                 Sends the message silently.
@@ -162,6 +174,9 @@ class SendVideoNote:
                 await app.send_video_note("me", "video_note.mp4", view_once=True)
         """
         file = None
+        display_metadata = raw.types.VideoMessageDisplayMetadata(
+            events=[e.write() for e in display_events]
+        ) if display_events else None
 
         try:
             if isinstance(video_note, str):
@@ -177,7 +192,8 @@ class SendVideoNote:
                                 round_message=True,
                                 duration=duration,
                                 w=length,
-                                h=length
+                                h=length,
+                                display_metadata=display_metadata
                             )
                         ],
                         ttl_seconds=0x7FFFFFFF if view_once else ttl_seconds
@@ -196,7 +212,8 @@ class SendVideoNote:
                             round_message=True,
                             duration=duration,
                             w=length,
-                            h=length
+                            h=length,
+                            display_metadata=display_metadata
                         )
                     ],
                     ttl_seconds=0x7FFFFFFF if view_once else ttl_seconds
@@ -217,7 +234,10 @@ class SendVideoNote:
                             noforwards=protect_content,
                             reply_markup=await reply_markup.write(self) if reply_markup else None,
                             effect=message_effect_id,
-                            message=""
+                            message=transcription or "",
+                            transcribed=bool(transcription) or None,
+                            transcription_timestamps=[t.write() for t in transcription_timestamps]
+                            if transcription_timestamps else None
                         )
                     )
                 except FilePartMissing as e:

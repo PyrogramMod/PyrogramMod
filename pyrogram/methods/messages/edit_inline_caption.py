@@ -16,7 +16,7 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
-from typing import Optional
+from typing import List, Optional
 
 import pyrogram
 from pyrogram import types, enums
@@ -28,6 +28,8 @@ class EditInlineCaption:
         inline_message_id: str,
         caption: str,
         parse_mode: Optional["enums.ParseMode"] = None,
+        transcribed: bool = None,
+        transcription_timestamps: List["types.TranscriptionTimestamp"] = None,
         reply_markup: "types.InlineKeyboardMarkup" = None
     ) -> bool:
         """Edit the caption of inline media messages.
@@ -45,6 +47,12 @@ class EditInlineCaption:
                 By default, texts are parsed using both Markdown and HTML styles.
                 You can combine both syntaxes together.
 
+            transcribed (``bool``, *optional*):
+                Pass True if the new caption is the transcription of the voice message or video message.
+
+            transcription_timestamps (List of :obj:`~pyrogram.types.TranscriptionTimestamp`, *optional*):
+                Start time of each word of the transcription.
+
             reply_markup (:obj:`~pyrogram.types.InlineKeyboardMarkup`, *optional*):
                 An InlineKeyboardMarkup object.
 
@@ -61,5 +69,7 @@ class EditInlineCaption:
             inline_message_id=inline_message_id,
             text=caption,
             parse_mode=parse_mode,
+            transcribed=transcribed,
+            transcription_timestamps=transcription_timestamps,
             reply_markup=reply_markup
         )

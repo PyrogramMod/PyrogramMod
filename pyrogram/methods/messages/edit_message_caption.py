@@ -30,6 +30,8 @@ class EditMessageCaption:
         caption: str,
         parse_mode: Optional["enums.ParseMode"] = None,
         caption_entities: List["types.MessageEntity"] = None,
+        transcribed: bool = None,
+        transcription_timestamps: List["types.TranscriptionTimestamp"] = None,
         reply_markup: "types.InlineKeyboardMarkup" = None
     ) -> "types.Message":
         """Edit the caption of media messages.
@@ -55,6 +57,12 @@ class EditMessageCaption:
             caption_entities (List of :obj:`~pyrogram.types.MessageEntity`):
                 List of special entities that appear in the caption, which can be specified instead of *parse_mode*.
 
+            transcribed (``bool``, *optional*):
+                Pass True if the new caption is the transcription of the voice message or video message.
+
+            transcription_timestamps (List of :obj:`~pyrogram.types.TranscriptionTimestamp`, *optional*):
+                Start time of each word of the transcription.
+
             reply_markup (:obj:`~pyrogram.types.InlineKeyboardMarkup`, *optional*):
                 An InlineKeyboardMarkup object.
 
@@ -72,5 +80,7 @@ class EditMessageCaption:
             text=caption,
             parse_mode=parse_mode,
             entities=caption_entities,
+            transcribed=transcribed,
+            transcription_timestamps=transcription_timestamps,
             reply_markup=reply_markup
         )

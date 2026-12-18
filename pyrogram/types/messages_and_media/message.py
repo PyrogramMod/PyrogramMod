@@ -197,6 +197,12 @@ class Message(Object, Update):
         voice (:obj:`~pyrogram.types.Voice`, *optional*):
             Message is a voice message, information about the file.
 
+        is_transcribed (``bool``, *optional*):
+            True, if the caption of the voice message or video message is its transcription.
+
+        transcription_timestamps (List of :obj:`~pyrogram.types.TranscriptionTimestamp`, *optional*):
+            Start time of each word of the transcription in the caption.
+
         video_note (:obj:`~pyrogram.types.VideoNote`, *optional*):
             Message is a video note, information about the video message.
 
@@ -390,6 +396,8 @@ class Message(Object, Update):
             rich_message: "types.RichMessage" = None,
             video: "types.Video" = None,
             voice: "types.Voice" = None,
+            is_transcribed: bool = None,
+            transcription_timestamps: List["types.TranscriptionTimestamp"] = None,
             video_note: "types.VideoNote" = None,
             caption: Str = None,
             contact: "types.Contact" = None,
@@ -498,6 +506,8 @@ class Message(Object, Update):
         self.sender_tag = sender_tag
         self.giveaway = giveaway
         self.rich_message = rich_message
+        self.is_transcribed = is_transcribed
+        self.transcription_timestamps = transcription_timestamps
         self.video_note = video_note
         self.caption = caption
         self.contact = contact
@@ -1020,6 +1030,10 @@ class Message(Object, Update):
                 rich_message=rich_message,
                 video=video,
                 alternative_videos=types.List(alternative_videos) if alternative_videos else None,
+                is_transcribed=getattr(message, "transcribed", None) or None,
+                transcription_timestamps=types.TranscriptionTimestamp._parse_list(
+                    getattr(message, "transcription_timestamps", None)
+                ),
                 video_note=video_note,
                 sticker=sticker,
                 document=document,

@@ -39,6 +39,8 @@ class SendVoice:
         parse_mode: Optional["enums.ParseMode"] = None,
         caption_entities: List["types.MessageEntity"] = None,
         duration: int = 0,
+        transcribed: bool = None,
+        transcription_timestamps: List["types.TranscriptionTimestamp"] = None,
         disable_notification: bool = None,
         reply_to_message_id: int = None,
         message_thread_id: int = None,
@@ -86,6 +88,12 @@ class SendVoice:
 
             duration (``int``, *optional*):
                 Duration of the voice message in seconds.
+
+            transcribed (``bool``, *optional*):
+                Pass True if the caption is the transcription of the voice message.
+
+            transcription_timestamps (List of :obj:`~pyrogram.types.TranscriptionTimestamp`, *optional*):
+                Start time of each word of the transcription.
 
             disable_notification (``bool``, *optional*):
                 Sends the message silently.
@@ -218,6 +226,9 @@ class SendVoice:
                             noforwards=protect_content,
                             reply_markup=await reply_markup.write(self) if reply_markup else None,
                             effect=message_effect_id,
+                            transcribed=transcribed,
+                            transcription_timestamps=[t.write() for t in transcription_timestamps]
+                            if transcription_timestamps else None,
                             **await utils.parse_text_entities(self, caption, parse_mode, caption_entities)
                         )
                     )

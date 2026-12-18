@@ -33,6 +33,8 @@ class EditInlineText:
         parse_mode: Optional["enums.ParseMode"] = None,
         entities: List["types.MessageEntity"] = None,
         disable_web_page_preview: bool = None,
+        transcribed: bool = None,
+        transcription_timestamps: List["types.TranscriptionTimestamp"] = None,
         reply_markup: "types.InlineKeyboardMarkup" = None
     ) -> bool:
         """Edit the text of inline messages.
@@ -55,6 +57,12 @@ class EditInlineText:
 
             disable_web_page_preview (``bool``, *optional*):
                 Disables link previews for links in this message.
+
+            transcribed (``bool``, *optional*):
+                Pass True if the new text is the transcription of the voice message or video message.
+
+            transcription_timestamps (List of :obj:`~pyrogram.types.TranscriptionTimestamp`, *optional*):
+                Start time of each word of the transcription.
 
             reply_markup (:obj:`~pyrogram.types.InlineKeyboardMarkup`, *optional*):
                 An InlineKeyboardMarkup object.
@@ -85,6 +93,9 @@ class EditInlineText:
             raw.functions.messages.EditInlineBotMessage(
                 id=unpacked,
                 no_webpage=disable_web_page_preview or None,
+                transcribed=transcribed,
+                transcription_timestamps=[t.write() for t in transcription_timestamps]
+                if transcription_timestamps else None,
                 reply_markup=await reply_markup.write(self) if reply_markup else None,
                 **await utils.parse_text_entities(self, text, parse_mode, entities)
             ),
