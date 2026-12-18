@@ -17,6 +17,7 @@
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
 from datetime import datetime
+from typing import Optional
 
 from pyrogram import raw, utils
 from ..object import Object
@@ -46,6 +47,15 @@ class WalletStakingInfo(Object):
 
         round_closes_at (:py:obj:`~datetime.datetime`):
             When the current round closes.
+
+        daily_profit (``int``, *optional*):
+            Expected profit per day.
+
+        monthly_profit (``int``, *optional*):
+            Expected profit per month.
+
+        earned_total (``int``, *optional*):
+            Total profit earned so far.
     """
 
     def __init__(
@@ -56,7 +66,10 @@ class WalletStakingInfo(Object):
         staked: int,
         available: int,
         pending_ton: int,
-        round_closes_at: datetime
+        round_closes_at: datetime,
+        daily_profit: Optional[int] = None,
+        monthly_profit: Optional[int] = None,
+        earned_total: Optional[int] = None
     ):
         super().__init__()
 
@@ -67,6 +80,9 @@ class WalletStakingInfo(Object):
         self.available = available
         self.pending_ton = pending_ton
         self.round_closes_at = round_closes_at
+        self.daily_profit = daily_profit
+        self.monthly_profit = monthly_profit
+        self.earned_total = earned_total
 
     @staticmethod
     def _parse(info: raw.types.WalletStakingInfo) -> "WalletStakingInfo":
@@ -77,5 +93,8 @@ class WalletStakingInfo(Object):
             staked=info.staked,
             available=info.available,
             pending_ton=info.pending_ton,
-            round_closes_at=utils.timestamp_to_datetime(info.round_closes_at)
+            round_closes_at=utils.timestamp_to_datetime(info.round_closes_at),
+            daily_profit=info.daily_profit,
+            monthly_profit=info.monthly_profit,
+            earned_total=info.earned_total
         )
