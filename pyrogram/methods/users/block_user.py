@@ -16,17 +16,19 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
+from datetime import datetime
 from typing import Union
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, utils
 
 
 class BlockUser:
     async def block_user(
         self: "pyrogram.Client",
         user_id: Union[int, str],
-        my_stories_from: Union[bool, None] = None
+        my_stories_from: Union[bool, None] = None,
+        until_date: datetime = None
     ) -> bool:
         """Block a user.
 
@@ -37,6 +39,9 @@ class BlockUser:
                 Unique identifier (int) or username (str) of the target user.
                 For you yourself you can simply use "me" or "self".
                 For a contact that exists in your Telegram address book you can use his phone number (str).
+
+            until_date (:py:obj:`~datetime.datetime`, *optional*):
+                Date when the user will be unblocked automatically. Omit it to block forever.
 
         Returns:
             ``bool``: True on success
@@ -50,7 +55,8 @@ class BlockUser:
             await self.invoke(
                 raw.functions.contacts.Block(
                     id=await self.resolve_peer(user_id),
-                    my_stories_from=my_stories_from
+                    my_stories_from=my_stories_from,
+                    until_date=utils.datetime_to_timestamp(until_date)
                 )
             )
         )
