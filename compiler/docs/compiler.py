@@ -390,6 +390,8 @@ def pyrogram_api():
             get_common_chats
             get_default_emoji_statuses
             set_emoji_status
+            get_collectible_info
+            assign_collectible_username
         """,
         invite_links="""
         Invite Links
@@ -626,6 +628,8 @@ def pyrogram_api():
             Chat
             ChatPreview
             ShareTheme
+            CollectibleInfo
+            CollectibleAssignment
             BotAccessSettings
             CommunityParticipantChats
             CommunityPeerLinkRequest

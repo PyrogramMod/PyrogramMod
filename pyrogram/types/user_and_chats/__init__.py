@@ -47,6 +47,7 @@ from .share_theme import ShareTheme
 from .web_browser_settings import WebBrowserSettings
 from .user import User
 from .username import Username
+from .collectible_info import CollectibleInfo, CollectibleAssignment
 from .video_chat_ended import VideoChatEnded
 from .chat_owner_left import ChatOwnerLeft
 from .chat_owner_changed import ChatOwnerChanged
@@ -73,6 +74,8 @@ __all__ = [
     "Dialog",
     "User",
     "Username",
+    "CollectibleInfo",
+    "CollectibleAssignment",
     "Restriction",
     "ChatEvent",
     "ChatEventFilter",
