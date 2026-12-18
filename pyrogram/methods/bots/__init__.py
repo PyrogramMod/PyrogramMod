@@ -29,6 +29,7 @@ from .request_callback_answer import RequestCallbackAnswer
 from .send_game import SendGame
 from .send_widget import SendWidget
 from .set_bot_settings import SetBotSettings
+from .set_bot_info import SetBotInfo
 from .invite_users_to_bot import InviteUsersToBot
 from .bot_usernames import BotUsernames
 from .profile_widget import ProfileWidget
@@ -75,6 +76,7 @@ class Bots(
     SendChatJoinRequestWebApp,
     SendWidget,
     SetBotSettings,
+    SetBotInfo,
     InviteUsersToBot,
     BotUsernames,
     ProfileWidget,

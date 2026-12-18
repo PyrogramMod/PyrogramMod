@@ -456,6 +456,7 @@ def pyrogram_api():
             answer_guard_bot_query
             send_widget
             set_bot_settings
+            set_bot_info
             invite_users_to_bot
             send_shared_widget
             answer_widget_query
