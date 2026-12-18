@@ -96,7 +96,9 @@ class EphemeralMessage(Object):
             reply_to=message.reply_to,
             rich_message=message.rich_message,
             noforwards=message.noforwards,
-            invert_media=message.invert_media
+            invert_media=message.invert_media,
+            transcribed=message.transcribed,
+            transcription_timestamps=message.transcription_timestamps
         )
 
         return EphemeralMessage(
@@ -104,7 +106,7 @@ class EphemeralMessage(Object):
             id=message.id,
             receiver_id=message.receiver_id,
             message=await types.Message._parse(client, as_message, users, chats),
-            welcome=message.welcome_template or None,
+            welcome=message.welcome or None,
             anchor_message_id=message.anchor_msg_id,
             top_message_id=message.top_msg_id,
             chat_instance=message.chat_instance

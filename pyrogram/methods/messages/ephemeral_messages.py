@@ -71,7 +71,6 @@ class EphemeralMessages:
         show_above_text: bool = None,
         welcome: bool = None,
         anchor: bool = None,
-        protect_content: bool = None,
         reply_markup: Union[
             "types.InlineKeyboardMarkup",
             "types.ReplyKeyboardMarkup",
@@ -120,9 +119,6 @@ class EphemeralMessages:
             anchor (``bool``, *optional*):
                 Pass True to anchor the message to the one it replies to.
 
-            protect_content (``bool``, *optional*):
-                Protects the contents of the message from forwarding and saving.
-
             reply_markup (:obj:`~pyrogram.types.InlineKeyboardMarkup` | :obj:`~pyrogram.types.ReplyKeyboardMarkup` | :obj:`~pyrogram.types.ReplyKeyboardRemove` | :obj:`~pyrogram.types.ForceReply`, *optional*):
                 Additional interface options.
 
@@ -154,7 +150,6 @@ class EphemeralMessages:
                 invert_media=show_above_text,
                 welcome=welcome,
                 anchor=anchor,
-                noforwards=protect_content,
                 reply_markup=await reply_markup.write(self) if reply_markup else None
             )
         )
