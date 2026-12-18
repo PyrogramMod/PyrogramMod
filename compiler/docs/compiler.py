@@ -472,6 +472,7 @@ def pyrogram_api():
             get_unique_gift
             delete_gift
             get_merged_resale_gifts
+            get_unlisted_gifts
             buy_star_gift_onchain
             cancel_star_gift_onchain_sale
             update_star_gift_onchain_price

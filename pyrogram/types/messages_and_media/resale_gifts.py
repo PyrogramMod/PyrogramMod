@@ -24,7 +24,7 @@ from ..object import Object
 
 
 class ResaleGifts(Object):
-    """A page of collectible gifts on sale.
+    """A page of collectible gifts on sale, or of collectible gifts not on sale.
 
     Parameters:
         count (``int``):
@@ -35,22 +35,27 @@ class ResaleGifts(Object):
 
         next_offset (``str``, *optional*):
             Pass it as ``offset`` to get the next page. None if this is the last one.
+
+        unlisted_count (``int``, *optional*):
+            Number of gifts of the same type that are not on sale.
     """
 
     def __init__(
         self, *,
         count: int,
         gifts: List["types.StarGiftUnique"],
-        next_offset: Optional[str] = None
+        next_offset: Optional[str] = None,
+        unlisted_count: Optional[int] = None
     ):
         super().__init__()
 
         self.count = count
         self.gifts = gifts
         self.next_offset = next_offset
+        self.unlisted_count = unlisted_count
 
     @staticmethod
-    def _parse(client: "pyrogram.Client", result: raw.types.payments.ResaleStarGifts) -> "ResaleGifts":
+    def _parse(client: "pyrogram.Client", result) -> "ResaleGifts":
         return ResaleGifts(
             count=result.count,
             gifts=types.List(
@@ -58,5 +63,6 @@ class ResaleGifts(Object):
                 for g in result.gifts
                 if isinstance(g, raw.types.StarGiftUnique)
             ),
-            next_offset=result.next_offset
+            next_offset=result.next_offset,
+            unlisted_count=getattr(result, "unlisted_count", None)
         )

@@ -18,6 +18,7 @@
 
 from .delete_gift import DeleteGift
 from .get_merged_resale_gifts import GetMergedResaleGifts
+from .get_unlisted_gifts import GetUnlistedGifts
 from .get_unique_gift import GetUniqueGift
 from .onchain_gifts import OnchainGifts
 
@@ -25,6 +26,7 @@ from .onchain_gifts import OnchainGifts
 class Gifts(
     DeleteGift,
     GetMergedResaleGifts,
+    GetUnlistedGifts,
     GetUniqueGift,
     OnchainGifts
 ):

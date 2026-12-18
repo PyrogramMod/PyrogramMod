@@ -182,6 +182,18 @@ class StarGiftUnique(Object):
 
         gift_address (``str``, *optional*):
             TON blockchain address of the NFT.
+
+        value_amount (``int``, *optional*):
+            Estimated value of the gift, in the smallest units of *value_currency*.
+
+        value_currency (``str``, *optional*):
+            Currency of *value_amount*.
+
+        value_usd_amount (``int``, *optional*):
+            Estimated value of the gift in US cents.
+
+        value_week_ago_usd_amount (``int``, *optional*):
+            Estimated value of the gift one week ago, in US cents.
     """
 
     def __init__(
@@ -201,7 +213,11 @@ class StarGiftUnique(Object):
         owner_id: int = None,
         owner_name: str = None,
         owner_address: str = None,
-        gift_address: str = None
+        gift_address: str = None,
+        value_amount: int = None,
+        value_currency: str = None,
+        value_usd_amount: int = None,
+        value_week_ago_usd_amount: int = None
     ):
         super().__init__(client)
 
@@ -219,6 +235,10 @@ class StarGiftUnique(Object):
         self.owner_name = owner_name
         self.owner_address = owner_address
         self.gift_address = gift_address
+        self.value_amount = value_amount
+        self.value_currency = value_currency
+        self.value_usd_amount = value_usd_amount
+        self.value_week_ago_usd_amount = value_week_ago_usd_amount
 
     @staticmethod
     def _parse(
@@ -244,5 +264,9 @@ class StarGiftUnique(Object):
             owner_id=owner_id,
             owner_name=star_gift.owner_name,
             owner_address=star_gift.owner_address,
-            gift_address=star_gift.gift_address
+            gift_address=star_gift.gift_address,
+            value_amount=star_gift.value_amount,
+            value_currency=star_gift.value_currency,
+            value_usd_amount=star_gift.value_usd_amount,
+            value_week_ago_usd_amount=star_gift.value_week_ago_usd_amount
         )
