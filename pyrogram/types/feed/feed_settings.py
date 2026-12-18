@@ -33,6 +33,9 @@ class FeedSettings(Object, Update):
         open_added (``bool``):
             The tab of the added channels is opened by default.
 
+        expanded_view (``bool``):
+            Posts are shown expanded.
+
         filter_ids (List of ``int``):
             Identifiers of the chat folders used as sources.
 
@@ -48,6 +51,7 @@ class FeedSettings(Object, Update):
         exclude_archive: bool,
         open_added: bool,
         filter_ids: List[int],
+        expanded_view: bool = False,
         translate_to_lang: Optional[str] = None,
         do_not_translate_langs: Optional[List[str]] = None
     ):
@@ -56,6 +60,7 @@ class FeedSettings(Object, Update):
         self.exclude_archive = exclude_archive
         self.open_added = open_added
         self.filter_ids = filter_ids
+        self.expanded_view = expanded_view
         self.translate_to_lang = translate_to_lang
         self.do_not_translate_langs = do_not_translate_langs
 
@@ -65,6 +70,7 @@ class FeedSettings(Object, Update):
             exclude_archive=bool(settings.exclude_archive),
             open_added=bool(settings.open_added),
             filter_ids=settings.filter_ids,
+            expanded_view=bool(settings.expanded_view),
             translate_to_lang=settings.for_you_translate_to_lang,
             do_not_translate_langs=settings.for_you_do_not_translate_langs
         )

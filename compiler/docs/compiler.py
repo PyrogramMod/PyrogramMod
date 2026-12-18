@@ -520,12 +520,14 @@ def pyrogram_api():
             read_feed
             like_post
             dislike_post
+            translate_feed_posts
             report_feed_event
             get_feed_interest_categories
             set_feed_interest_categories
             get_feed_settings
             set_for_you_feed_settings
             set_feed_selected_tab
+            set_feed_expanded_view
             set_feed_channel_hidden
             get_hidden_feed_channels
         """,

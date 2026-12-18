@@ -100,6 +100,30 @@ class FeedSettings:
 
         return types.FeedSettings._parse(r)
 
+    async def set_feed_expanded_view(
+        self: "pyrogram.Client",
+        expanded_view: bool
+    ) -> "types.FeedSettings":
+        """Show the posts of the feed expanded or compact.
+
+        .. include:: /_includes/usable-by/users.rst
+
+        Parameters:
+            expanded_view (``bool``):
+                Pass True to show the posts expanded, False for the compact view.
+
+        Returns:
+            :obj:`~pyrogram.types.FeedSettings`: The updated feed settings.
+
+        Example:
+            .. code-block:: python
+
+                await app.set_feed_expanded_view(True)
+        """
+        r = await self.invoke(raw.functions.feed.SetExpandedView(expanded_view=expanded_view))
+
+        return types.FeedSettings._parse(r)
+
     async def set_feed_channel_hidden(
         self: "pyrogram.Client",
         chat_id: Union[int, str],

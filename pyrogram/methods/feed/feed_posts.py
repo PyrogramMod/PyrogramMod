@@ -16,10 +16,11 @@
 #  You should have received a copy of the GNU Lesser General Public License
 #  along with Pyrogram.  If not, see <http://www.gnu.org/licenses/>.
 
-from typing import Optional, Union
+from typing import List, Optional, Tuple, Union
 
 import pyrogram
-from pyrogram import raw
+from pyrogram import raw, types
+from pyrogram.types.messages_and_media.message import Str
 
 
 class FeedPosts:
@@ -148,4 +149,46 @@ class FeedPosts:
                     )
                 ]
             )
+        )
+
+    async def translate_feed_posts(
+        self: "pyrogram.Client",
+        posts: List[Union[Tuple[Union[int, str], int], str]],
+        to_language: str
+    ) -> List[str]:
+        """Translate posts of the feed.
+
+        .. include:: /_includes/usable-by/users.rst
+
+        Parameters:
+            posts (List of ``tuple`` | ``str``):
+                Posts to translate. Pass a (chat_id, message_id) pair for a post of a channel,
+                or a string to translate a text.
+
+            to_language (``str``):
+                Language code to translate to.
+
+        Returns:
+            List of ``str``: The translated texts, in the same order. Each one has the ``entities``,
+            ``html`` and ``markdown`` attributes.
+
+        Example:
+            .. code-block:: python
+
+                texts = await app.translate_feed_posts([(chat_id, message_id), "Ciao"], "en")
+        """
+        input_posts = [
+            raw.types.InputFeedPostText(text=raw.types.TextWithEntities(text=p, entities=[]))
+            if isinstance(p, str)
+            else raw.types.InputFeedPost(peer=await self.resolve_peer(p[0]), msg_id=p[1])
+            for p in posts
+        ]
+
+        r = await self.invoke(raw.functions.feed.TranslatePosts(posts=input_posts, to_lang=to_language))
+
+        return types.List(
+            Str(t.text).init(
+                types.List(e for e in (types.MessageEntity._parse(self, e, {}) for e in t.entities) if e)
+            )
+            for t in r.result
         )
